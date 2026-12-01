@@ -1,144 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SZL Holdings — governed AI that signs its work</title>
-<meta name="description" content="SZL Holdings builds governed, fail-closed AI decision infrastructure: every result ships with a verifiable receipt. Live estate inventory across GitHub and Hugging Face.">
+<title>SZL Holdings · Public estate</title>
+<meta name="description" content="Source inventory and asset mapping for the SZL Holdings public estate.">
 <style>
-:root{--bg:#0b0e14;--card:#121724;--line:#232c40;--ink:#e8ecf4;--mut:#8ea0bf;--acc:#4da3ff;--ok:#39d98a}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{padding:72px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
-h1 span{color:var(--acc)}
-.sub{color:var(--mut);max-width:640px;margin:16px auto 0;font-size:18px}
-.badges{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.badge{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:32px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card .n{font-size:32px;font-weight:700;color:var(--acc)}
-.card .l{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
-section{padding:32px 0;border-bottom:1px solid var(--line)}
-h2{font-size:24px;margin-bottom:8px}
-.note{color:var(--mut);font-size:14px;margin-bottom:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-.m{display:inline-block;border-radius
-:6px;padding:1px 8px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
-.m.card{color:var(--ok);border-color:var(--ok)}
-.m.override{color:#f7c948;border-color:#f7c948}
-.m.unmapped{color:#ff7a7a;border-color:#ff7a7a}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.links .card h3{font-size:16px;margin-bottom:6px}
-.links .card p{color:var(--mut);font-size:14px}
-footer{padding:40px 0;color:var(--mut);font-size:13px;text-align:center}
-#loadmsg{color:var(--mut);padding:16px 0;font-size:14px}
+:root{color-scheme:dark;--bg:#0d1419;--panel:#142129;--line:#30434d;--text:#edf5f6;--muted:#abc0c7;--blue:#83d5fa;--mint:#79dbc0;--amber:#e6be74}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif}a{color:var(--blue);text-underline-offset:.18em}a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+header,main,footer{max-width:1100px;margin:auto;padding-inline:clamp(16px,4vw,42px)}header nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--line)}nav div{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:.9rem}.brand{font-weight:700;letter-spacing:.06em}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2.6rem,8vw,5.3rem);line-height:1.05;letter-spacing:-.06em}h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.035em;line-height:1.15}h3{font-size:1.1rem}.intro{padding-block:48px 26px}.intro p{max-width:64ch;margin-top:14px;color:var(--muted);font-size:1.08rem}
+section{border-top:1px solid var(--line);padding-block:30px}.desc,.meta,figcaption,footer{color:var(--muted)}.desc{margin:8px 0 18px;max-width:80ch}.meta,figcaption,footer{font-size:.87rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0}.metric,.chart,.guide{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.metric strong{display:block;font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.2;font-variant-numeric:tabular-nums}.metric small{display:block;color:var(--muted);margin:7px 0 0}.metric .missing{font-size:1.05rem;color:var(--amber);line-height:2.1}
+.chart{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;margin:14px 0 8px}.chart strong{color:var(--mint);font-size:2.5rem;line-height:1.2;letter-spacing:-.045em}.chart figcaption{grid-column:1/-1}.chart p{margin-top:6px}.bar{height:18px;width:100%;display:block;overflow:hidden;border-radius:5px;appearance:none;background:#354750;border:0;accent-color:var(--mint)}.bar::-webkit-progress-bar{background:#354750}.bar::-webkit-progress-value{background:var(--mint)}.bar::-moz-progress-bar{background:var(--mint)}.legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.9rem}.legend b{color:var(--text)}
+details{margin-top:16px}summary{cursor:pointer;color:var(--blue);font-weight:600}summary:focus-visible{outline:2px solid var(--blue)}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted)}.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin-top:16px}.guide p{color:var(--muted);margin-top:4px}.projects{padding-left:20px;columns:2}footer{padding-block:16px 36px}
+@media(max-width:600px){.chart{grid-template-columns:1fr;gap:12px}.projects{columns:1}.intro{padding-block:30px 24px}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1>SZL Holdings <span>·</span> AI that signs its work</h1>
-  <p class="sub">Governed, fail-closed AI decision infrastructure. Every result ships with a verifiable receipt. This portal shows the live public estate across GitHub and Hugging Face.</p>
-  <div class="badges">
-    <span class="badge">github.com/szl-holdings</span>
-    <span class="badge">huggingface.co/SZLHOLDINGS</span>
-    <span class="badge">pip install szlholdings</span>
-    <span class="badge">Deny by default · fail closed</span>
-  </div>
-</header>
-
-<div class="wrap">
-  <div id="loadmsg">Loading live inventory… (set API_BASE or run the backend; static content below)</div>
-  <div class="grid" id="stats"></div>
-
-  <section>
-    <h2>Estate alignment</h2>
-    <p class="note">Hugging Face assets and their canonical GitHub source repositories. Method labels are provenance, not guesses: <span class="m card">card</span> linked from the model card, <span class="m">name</span> exact-name match, <span class="m override">override</span> owner-curated. Full coverage and live joins: <a href="../ALIGNMENT.md">ALIGNMENT.md</a>.</p>
-    <table id="align"><thead><tr><th>Hugging Face asset</th><th>GitHub source</th><th>Method</th></tr></thead><tbody></tbody></table>
-  </section>
-
-  <section>
-    <h2>Where to go</h2>
-    <div class="links">
-      <div class="card"><h3><a href="https://github.com/szl-holdings/a11oy">a11oy</a></h3><p>Governed
--AI command center. Deny by default, signed receipts, SLSA-L1 provenance.</p></div>
-      <div class="card"><h3><a href="https://github.com/szl-holdings/szl-router">szl-router</a></h3><p>Sovereign-first OpenAI-compatible LLM router with receipt-gated inference.</p></div>
-      <div class="card"><h3><a href="https://github.com/szl-holdings/killinchu">killinchu</a></h3><p>Counter-UAS reference: tracking, fusion, ROE, Byzantine-fault-tolerant interdiction receipts.</p></div>
-      <div class="card"><h3><a href="https://github.com/szl-holdings/szl-gpu-bridge">szl-gpu-bridge</a></h3><p>Doctrine-governed training bridge: signed job specs to Salad GPU fleet, receipts on every run.</p></div>
-      <div class="card"><h3><a href="https://github.com/szl-holdings/frontier-54-runs">frontier-54-runs</a></h3><p>The SZL × Vidal-Gadea evaluation protocol: pre-registered criteria, mechanical verdicts.</p></div>
-      <div class="card"><h3><a href="../DEVELOPER.md">Developers</a></h3><p>SDK quickstart, PyPI packages, release path, contribution lane.</p></div>
-      <div class="card"><h3><a href="../INVESTOR.md">Investors</a></h3><p>What exists, what is measured, and what is owner-gated. No fabricated numbers.</p></div>
-      <div class="card"><h3><a href="../MONETIZATION.md">Monetization</a></h3><p>Tiered API access, gated model distribution, deployment lanes.</p></div>
-    </div>
-  </section>
-</div>
-
-<footer>© 2026 SZL Holdings · Apache-2.0 · a-11-oy.com · Documentation is claims+receipts: if it is not signed, it is not a claim.</footer>
-
+<header><nav aria-label="Portal"><span class="brand">SZL HOLDINGS</span><div><a href="#inventory">Inventory</a><a href="#alignment">Source map</a><a href="#guides">Guides</a></div></nav>
+<div class="intro"><h1>Public estate</h1><p>Explore the repositories and Hugging Face assets behind SZL Holdings. Use the source map to trace assets and the project guides to review release evidence.</p></div></header>
+<main>
+<section id="inventory"><h2>Public inventory</h2><p class="desc">Counts come from the GitHub organization and the Hugging Face author listing. Each available count covers its public inventory.</p>
+<p id="inventory-status" class="meta" role="status">Checking the inventory API…</p>
+<div class="metrics" id="stats" aria-label="Public inventory counts"></div>
+<noscript><p>Live counts require JavaScript. The asset map and project links below are available.</p></noscript>
+</section>
+<section id="alignment"><h2>How many assets have a known source?</h2><p class="desc">The November 15, 2026 registry covers models, datasets and Spaces, including private assets. A mapping identifies a source repository. Release readiness requires separate deployment evidence.</p>
+<figure class="chart"><div><strong>56.9%</strong><p>222 of 390 registry assets had a mapped GitHub source.</p></div>
+<div><progress class="bar" value="222" max="390" aria-label="Assets with a mapped source">222 of 390</progress><div class="legend"><span><b>222</b> mapped</span><span><b>168</b> unmapped</span></div></div>
+<figcaption>159 card links · 57 exact-name matches · 6 owner overrides. <a href="https://github.com/szl-holdings/szl-portal/blob/main/ALIGNMENT.md">Read the dated registry summary</a>.</figcaption></figure>
+<details><summary>Explore example mappings</summary><p class="meta" id="rows-status">Selected examples from the November 15 registry.</p>
+<table><thead><tr><th scope="col">Hugging Face asset</th><th scope="col">GitHub source</th><th scope="col">Method</th></tr></thead><tbody id="rows">
+<tr><td>SZLHOLDINGS/A11OY-MINI</td><td><a href="https://github.com/szl-holdings/a11oy">a11oy</a></td><td>Exact name</td></tr>
+<tr><td>SZLHOLDINGS/frontier-54-runs</td><td><a href="https://github.com/szl-holdings/szl-gpu-bridge">szl-gpu-bridge</a></td><td>Owner override</td></tr>
+<tr><td>SZLHOLDINGS/governed-receipts-bench</td><td><a href="https://github.com/szl-holdings/governed-receipt-spec">governed-receipt-spec</a></td><td>Card link</td></tr>
+</tbody></table><a href="https://github.com/szl-holdings/szl-portal/blob/main/src/szlholdings/asset_map_snapshot.json">Inspect the bundled registry rows</a></details></section>
+<section id="guides"><h2>Investor and developer guides</h2><div class="guides">
+<div class="guide"><h3><a href="https://github.com/szl-holdings/szl-portal/blob/main/INVESTOR.md">Investor guide</a></h3><p>Review the products, measurements and owner-gated milestones.</p></div>
+<div class="guide"><h3><a href="https://github.com/szl-holdings/szl-portal/blob/main/DEVELOPER.md">Developer guide</a></h3><p>Install the SDK and trace a package through the release process.</p></div>
+<div class="guide"><h3><a href="https://github.com/szl-holdings/szl-portal/blob/main/MONETIZATION.md">Commercial access</a></h3><p>Review the documented API, model distribution and deployment options.</p></div></div>
+<details><summary>Project repositories</summary><ul class="projects">
+<li><a href="https://github.com/szl-holdings/a11oy">a11oy</a></li><li><a href="https://github.com/szl-holdings/szl-router">szl-router</a></li><li><a href="https://github.com/szl-holdings/killinchu">killinchu</a></li><li><a href="https://github.com/szl-holdings/szl-gpu-bridge">szl-gpu-bridge</a></li><li><a href="https://github.com/szl-holdings/frontier-54-runs">frontier-54-runs</a></li></ul></details></section>
+</main><footer>SZL Holdings · <a href="https://github.com/szl-holdings">GitHub</a> · <a href="https://huggingface.co/SZLHOLDINGS">Hugging Face</a></footer>
 <script>
-const API = (window.API_BASE || 'https://szl-portal-inventory.stephenlutar2.workers.dev');
-async function getJSON(url, fallback) {
+const api = window.API_BASE || 'https://szl-portal-inventory.stephenlutar2.workers.dev';
+const count = value => Number.isSafeInteger(value) && value >= 0;
+async function read(path) {
   try {
-    const r = await fetch(url, {headers: {'Accept': 'application/json'}});
-    if (!r.ok) throw new Error(r.status);
-    return await r.json();
-  } catch (e) { return fallback; }
+    const result = await fetch(api + path, {headers: {Accept: 'application/json'}, signal: AbortSignal.timeout(10000)});
+    return result.ok ? await result.json() : null;
+  } catch { return null; }
 }
-
-const STATIC_COVERAGE = {mapped: 222, total: 390, mapped_pct: 56.9, generated: '2026-11-15'};
-
-async function main() {
-  const sum = await getJSON(API + '/v1/summary', null);
-  
-const loadmsg = document.getElementById('loadmsg');
-  if (sum && sum.github) {
-    loadmsg.textContent = 'Live snapshot: ' + (sum.generated_utc || '');
-    const g = sum.github, h = (sum.huggingface || {});
-    document.getElementById('stats').innerHTML = [
-      card(g.repos_active, 'active GitHub repos'),
-      card(g.repos_total - g.repos_active, 'archived (honesty markers)'),
-      card((h.models_public ?? '—'), 'public HF models'),
-      card((h.datasets_public ?? '—'), 'public HF datasets'),
-      card(STATIC_COVERAGE.mapped + '/' + STATIC_COVERAGE.total, 'HF assets with known source'),
-    ].join('');
-  } else {
-    loadmsg.textContent = 'Backend not reachable — showing the static, receipt-backed snapshot (public-API census 2026-11-19; map ' + STATIC_COVERAGE.generated + ').';
-    document.getElementById('stats').innerHTML = [
-      card('151', 'public GitHub repositories (122 active / 29 archived)'),
-      card('151', 'public HF models'),
-      card('99', 'public HF datasets'),
-      card('222/390', 'HF assets with known source'),
-    ].join('');
-  }
-
-  const align = await getJSON(API + '/v1/alignment', null);
-  let rows = [];
-  if (align && align.rows) rows = align.rows.filter(r => r.source_repo).slice(0, 30);
-  if (!rows.length) {
-    rows = [
-      ['SZLHOLDINGS/A11OY-MINI', 'a11oy', 'name'],
-      ['SZLHOLDINGS/KILLINCHU-EYE', 'killinchu', 'name'],
-      ['SZLHOLDINGS/frontier-54-runs', 'szl-gpu-bridge', 'override'],
-      ['SZLHOLDINGS/SZL-Nemotron-Mini-4B-Estate-v1', 'szl-forge', 'card'],
-      ['SZLHOLDINGS/szl-kernels', 'szl-kernels', 'name'],
-      ['SZLHOLDINGS/lean-theorem-tree', 'lutar-lean', 'card'],
-      ['SZLHOLDINGS/governed-receipts-bench', 'governed-receipt-spec', 'card'],
-      ['SZLHOLDINGS/szl-bench-suite (Space)', 'frontier-bench', 'card'],
-    ].map(([a, s, m]) => ({asset: a, source_repo: s, method: m, source_url: 'https://github.com/szl-holdings/' + s}));
-  }
-  const body = document.querySelector('#align tbody');
-  body.innerHTML = rows.map(r =>
-    '<tr><td>' + r.asset + 
-'</td><td><a href="' + r.source_url + '">' + r.source_repo + '</a></td><td><span class="m ' + r.method + '">' + r.method + '</span></td></tr>'
-  ).join('');
+function renderInventory(summary) {
+  const stamp = Date.parse(summary?.generated_utc);
+  const age = Date.now() - stamp;
+  const fresh = Number.isFinite(age) && age >= -60000 && age < 900000;
+  const github = fresh ? summary.github : null;
+  const hub = fresh && summary.census_version === 2 ? summary.huggingface : null;
+  const verified = github?.census_complete === true && count(github.repos_total) &&
+    count(github.repos_active) && count(github.repos_archived) &&
+    github.repos_total === github.repos_active + github.repos_archived;
+  const metrics = [
+    ['Active repositories', verified ? github.repos_active : null],
+    ['Archived repositories', verified ? github.repos_archived : null],
+    ['Public models', hub?.models_public], ['Public datasets', hub?.datasets_public],
+    ['Public Spaces', hub?.spaces_public]
+  ];
+  const cards = metrics.map(([label, value]) => {
+    const card = document.createElement('div');
+    card.className = 'metric';
+    const number = document.createElement('strong');
+    number.textContent = count(value) ? value.toLocaleString() : 'Unavailable';
+    if (!count(value)) number.className = 'missing';
+    const title = document.createElement('small');
+    title.textContent = label;
+    card.append(number, title);
+    return card;
+  });
+  document.getElementById('stats').replaceChildren(...cards);
+  document.getElementById('inventory-status').textContent = fresh
+    ? 'API observation ' + new Date(stamp).toISOString() + ' · ' + metrics.filter(([,v]) => count(v)).length + ' of 5 counts available.'
+    : (Number.isFinite(stamp) ? 'Inventory observation outside the 15-minute window.' : 'Inventory observation unavailable.');
 }
-function card(n, l) { return '<div class="card"><div class="n">' + n + '</div><div class="l">' + l + '</div></div>'; }
-main();
+const methods = {card:'Card link', name:'Exact name', override:'Owner override', unmapped:'Unmapped'};
+async function loadAlignment() {
+  const alignment = await read('/v1/alignment');
+  if (!Array.isArray(alignment?.rows)) return;
+  const rows = alignment.rows.filter(row => typeof row?.asset === 'string').slice(0,30);
+  document.getElementById('rows-status').textContent = 'Showing ' + rows.length + ' examples from the configured alignment API.';
+  document.getElementById('rows').replaceChildren(...rows.map(row => {
+    const tr = document.createElement('tr');
+    tr.insertCell().textContent = row.asset;
+    const source = tr.insertCell();
+    if (typeof row.source_repo === 'string' && /^[A-Za-z0-9_.-]+$/.test(row.source_repo) && !['.','..'].includes(row.source_repo)) {
+      const link = document.createElement('a');
+      link.href = 'https://github.com/szl-holdings/' + encodeURIComponent(row.source_repo);
+      link.textContent = row.source_repo;
+      source.append(link);
+    } else source.textContent = 'Unmapped';
+    tr.insertCell().textContent = Object.hasOwn(methods,row.method) ? methods[row.method] : 'Unavailable';
+    return tr;
+  }));
+}
+read('/v1/summary').then(renderInventory);
+if (window.API_BASE) loadAlignment();
 </script>
-</body>
-</html>
+</body></html>

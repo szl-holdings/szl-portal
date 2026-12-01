@@ -30,12 +30,14 @@ export default {
     if (!cached) {
       if (url.pathname === "/v1/summary" || url.pathname === "/v1/snapshot") {
         const [gh, huggingface] = await Promise.all([
-          githubReposPage(),
+          githubInventory(),
           huggingfaceCounts(),
         ]);
-        const payload = { github: summarize(gh), huggingface, generated_utc: new Date().toISOString() };
-        const res = Response.json(payload, { headers: { ...CORS, "Cache-Control": `public, max-age=${cacheTtl}` } });
-        ctx.waitUntil(cache.put(cacheKey, res.clone()));
+        const payload = { census_version: 2, github: gh, huggingface, generated_utc: new Date().toISOString() };
+        const complete = gh !== null && Object.values(huggingface).every(Number.isInteger);
+        const cacheControl = complete ? `public, max-age=${cacheTtl}` : "no-store";
+        const res = Response.json(payload, { headers: { ...CORS, "Cache-Control": cacheControl } });
+        if (complete) ctx.waitUntil(cache.put(cacheKey, res.clone()));
         return res;
       }
       return Response.json({ error: "not found" }, { status: 404, headers: CORS });
@@ -44,40 +46,61 @@ export default {
   },
 };
 
-async function githubReposPage() {
-  const r = await fetch(
-    "https://api.github.com/search/repositories?q=org:szl-holdings+fork:true&per_page=100&page=1",
-    { headers: { "User-Agent": "szl-portal-worker", Accept: "application/json" } }
-  );
-  if (!r.ok) throw new Error("github " + r.status); // fail-closed: 5xx -> static fallback on the frontend
-  const data = await r.json();
-  return (data.items || []).map((x) => ({
-    name: x.name, language: x.language, archived: !!x.archived,
-    html_url: x.html_url, description: x.description, updated_at: x.updated_at,
-  }));
+async function githubInventory() {
+  // The organization listing has stable creation order and includes forks.
+  // A duplicate, a failed page or the request bound leaves this dimension unavailable.
+  const repos = [];
+  const ids = new Set();
+  try {
+    for (let page = 1; page <= 10; page++) {
+      const response = await fetch(
+        `https://api.github.com/orgs/szl-holdings/repos?type=public&sort=created&direction=asc&per_page=100&page=${page}`,
+        { headers: { "User-Agent": "szl-portal-worker", Accept: "application/json" } }
+      );
+      if (!response.ok) return null;
+      const batch = await response.json();
+      if (!Array.isArray(batch) || batch.length > 100) return null;
+      for (const repo of batch) {
+        if (!Number.isSafeInteger(repo?.id) || ids.has(repo.id) ||
+            repo.owner?.login?.toLowerCase() !== "szl-holdings" ||
+            repo.private !== false || typeof repo.archived !== "boolean") return null;
+        ids.add(repo.id);
+        repos.push(repo);
+      }
+      const next = /rel="next"/.test(response.headers.get("Link") || "");
+      if (!next && batch.length < 100) return { ...summarize(repos), census_complete: true };
+      if (next && batch.length !== 100) return null;
+    }
+  } catch { /* Preserve independently available Hugging Face counts. */ }
+  return null;
 }
 
 async function huggingfaceCounts() {
-  // fail-closed honesty: counts are numbers, or null when an upstream call
-  // failed — never a stale guess. The frontend renders null as "—".
-  try {
-    const get = async (kind) => {
-      const r = await fetch("https://huggingface.co/api/" + kind + "?author=SZLHOLDINGS&limit=1000");
-      if (!r.ok) throw new Error(kind + " " + r.status);
-      const arr = await r.json();
-      if (!Array.isArray(arr)) throw new Error(kind + " shape");
-      return arr.length;
-    };
-    const [models, datasets] = await Promise.all([get("models"), get("datasets")]);
-    return { models_public: models, datasets_public: datasets };
-  } catch (e) {
-    return { models_public: null, datasets_public: null };
+  async function count(kind) {
+    try {
+      const response = await fetch(`https://huggingface.co/api/${kind}?author=SZLHOLDINGS&limit=1000`);
+      if (!response.ok || /rel="next"/.test(response.headers.get("Link") || "")) return null;
+      const rows = await response.json();
+      if (!Array.isArray(rows) || rows.length >= 1000) return null;
+      const ids = new Set();
+      for (const row of rows) {
+        if (typeof row?.id !== "string" || !row.id.startsWith("SZLHOLDINGS/") ||
+            row.private === true || ids.has(row.id)) return null;
+        ids.add(row.id);
+      }
+      return ids.size;
+    } catch { return null; }
   }
+  const [models_public, datasets_public, spaces_public] = await Promise.all(
+    ["models", "datasets", "spaces"].map(count)
+  );
+  return { models_public, datasets_public, spaces_public };
 }
 
 function summarize(repos) {
   const active = repos.filter((r) => !r.archived);
   const langs = {};
   for (const r of active) { const l = r.language || "Other"; langs[l] = (langs[l] || 0) + 1; }
-  return { repos_total: repos.length, repos_active: active.length, languages: langs };
+  return { repos_total: repos.length, repos_active: active.length, repos_archived: repos.length - active.length, languages: langs };
 }
+
