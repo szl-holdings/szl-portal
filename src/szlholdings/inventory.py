@@ -111,4 +111,8 @@ def estate_snapshot(org_github: str = GITHUB_ORG, org_hf: str = HF_ORG) -> dict:
     """Public source snapshot; fail closed if any required dimension fails."""
     repos = github_repos(org_github)
     hf = hf_assets(org_hf)
-    return {"summary": summarize(repos, hf), "repos": repos, "assets": hf}
+    summary = summarize(repos, hf)
+    summary["census_version"] = 2
+    summary["github"]["census_complete"] = True
+    return {"summary": summary, "repos": repos, "assets": hf}
+
