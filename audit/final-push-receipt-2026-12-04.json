@@ -8,13 +8,14 @@
     "state": "OPEN",
     "mergeable": true,
     "merged": false,
-    "head_sha": "ffb3a814226ec0ce2d089ab10cb646738f22709b",
+    "head_sha": "77f490f2b0e689c7163ccaf2ff59aecfb3cf22af",
     "base_sha": "0ff4f7e8389d89595a74a0d45a1cf33261e85901"
   },
   "pushed_receipts": [
     {"path": "audit/cloudflare-export-final-2026-12-04.json", "commit": "a8d8188dc1dc46429619b54900321655f18f23cf"},
     {"path": "audit/final-alignment-gates-2026-12-04.json", "commit": "b4e05cfb9aaf8f3a5c754b1dfaed3ba2b736cbb0"},
-    {"path": "audit/audit-continuation-2026-12-04.md", "commit": "ffb3a814226ec0ce2d089ab10cb646738f22709b"}
+    {"path": "audit/audit-continuation-2026-12-04.md", "commit": "ffb3a814226ec0ce2d089ab10cb646738f22709b"},
+    {"path": "audit/final-push-receipt-2026-12-04.json", "commit": "77f490f2b0e689c7163ccaf2ff59aecfb3cf22af"}
   ],
   "frontier": {"repository": "szl-holdings/szl-router", "sha": "ae90958011df5212599676621e00404aee9aa05f", "required_gate": "PASS"},
   "pr189": {"state": "CLOSED", "merged": false, "disposition": "NON_PRODUCTION_SCAFFOLD_CLOSED"},
