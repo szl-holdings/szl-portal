@@ -1,0 +1,27 @@
+{
+  "captured_at_utc": "2026-12-04T16:56:50Z",
+  "repository": "szl-holdings/szl-portal",
+  "audit_branch": "audit/final-receipts-2026-12-04",
+  "audit_pr": {
+    "number": 16,
+    "url": "https://github.com/szl-holdings/szl-portal/pull/16",
+    "state": "OPEN",
+    "mergeable": true,
+    "merged": false,
+    "head_sha": "ffb3a814226ec0ce2d089ab10cb646738f22709b",
+    "base_sha": "0ff4f7e8389d89595a74a0d45a1cf33261e85901"
+  },
+  "pushed_receipts": [
+    {"path": "audit/cloudflare-export-final-2026-12-04.json", "commit": "a8d8188dc1dc46429619b54900321655f18f23cf"},
+    {"path": "audit/final-alignment-gates-2026-12-04.json", "commit": "b4e05cfb9aaf8f3a5c754b1dfaed3ba2b736cbb0"},
+    {"path": "audit/audit-continuation-2026-12-04.md", "commit": "ffb3a814226ec0ce2d089ab10cb646738f22709b"}
+  ],
+  "frontier": {"repository": "szl-holdings/szl-router", "sha": "ae90958011df5212599676621e00404aee9aa05f", "required_gate": "PASS"},
+  "pr189": {"state": "CLOSED", "merged": false, "disposition": "NON_PRODUCTION_SCAFFOLD_CLOSED"},
+  "kimi": {"model": "kimi-k3.1-pro:cloud", "health": "KIMI_READY", "adjudication": "TIMEOUT"},
+  "cloudflare": {"status": "AUDIT_PARTIAL/HOLD", "target_count": 26, "cloudflare_targets": [], "dashboard": "HTTP 403"},
+  "main_signature_policy": "PRESERVED",
+  "overall_status": "DRIFT/HOLD",
+  "secrets": "none included"
+}
+
