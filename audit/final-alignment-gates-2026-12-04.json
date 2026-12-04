@@ -32,7 +32,7 @@
   },
   "hf": {"repo_id": "prism-ml/Ternary-Bonsai-2-27B-gguf", "revision": "839bd57023c1558945afea70a74fa83c054f35f9", "gate": "PASS"},
   "pypi": {"szl-inference-gateway": "0.1.0", "szl-router": "1.2.0", "pilot_metadata_hashes": "PASS", "estate_provenance": "INCOMPLETE"},
-  "branch_protection": {"last_verified": "2026-12-03T21:10:03Z", "admin_enforcement": true, "required_approving_review_count": 1, "strict_status_checks": true},
+  "branch_protection": {"last_verified": "2026-12-04T16:56:50Z", "admin_enforcement": true, "required_approving_review_count": 1, "strict_status_checks": true, "all_five_verified": true},
   "ollama": {"kimi_installed": true, "kimi_loaded_locally": false, "health_probe": "KIMI_READY", "analysis_probe": "TIMEOUT"},
   "blockers": [
     "Complete current Cloudflare export is unavailable because the latest Edge/CDP target list has zero Cloudflare URLs and direct dashboard access returns HTTP 403.",
