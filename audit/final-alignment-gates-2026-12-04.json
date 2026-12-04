@@ -1,0 +1,44 @@
+{
+  "captured_at_utc": "2026-12-04T16:56:50Z",
+  "measurement_label": "MEASURED and REPORTED current readbacks",
+  "status": "DRIFT/HOLD",
+  "frontier": {
+    "repository": "szl-holdings/szl-router",
+    "branch": "main",
+    "sha": "ae90958011df5212599676621e00404aee9aa05f",
+    "protected": true,
+    "required_checks": ["Test (py3.12)", "HF card contract", "Doctrine / doctrine", "Analyze (python)", "trivy / Trivy fs scan"],
+    "check_runs": {"total": 17, "success": 16, "failure": 0, "queued": 0, "in_progress": 0},
+    "required_gate": "PASS"
+  },
+  "pilot_gates": {
+    "szl-inference-gateway": {"sha": "16d6531380f85aac506220445ee5207968998b4e", "required_gate": "PASS", "checks": {"total": 5, "success": 5, "failure": 0}},
+    "szl-router": {"sha": "ae90958011df5212599676621e00404aee9aa05f", "required_gate": "PASS", "checks": {"total": 17, "success": 16, "failure": 0}},
+    "platform": {"sha": "42c65514fc851e6c998dfdddff3c5b83e488ac26", "required_gate": "PASS", "required_check": "Analyze (python)", "non_required_failures": ["Record the wake attempt in A11oy", "Customer portal contracts (Python 3.14, offline)"]},
+    "szl-billing": {"sha": "8171f22c7358a26d26f0f1ba281c8e1e3eb262ca", "required_gate": "PASS", "checks": {"total": 1, "success": 1, "failure": 0}},
+    "szl-asset-registry": {"sha": "dd75c06a3b082749581d2f03854e1fd8ef30b413", "required_gate": "PASS", "checks": {"total": 1, "success": 1, "failure": 0}}
+  },
+  "pr189": {"state": "CLOSED", "merged": false, "disposition": "NON_PRODUCTION_SCAFFOLD_CLOSED", "head": "cbc107936ea02824eff402c09c24caf5d0a3b318"},
+  "cloudflare": {
+    "account_id": "d2d4084c615189c795286ea5eaec2229",
+    "target_count": 26,
+    "cloudflare_targets": [],
+    "direct_dashboard_fetch": "HTTP 403",
+    "complete_export": false,
+    "deployment_source_sha": "UNKNOWN",
+    "route_binding": "UNKNOWN",
+    "gate": "HOLD",
+    "evidence_file": "cloudflare-export-final-2026-12-04.json"
+  },
+  "hf": {"repo_id": "prism-ml/Ternary-Bonsai-2-27B-gguf", "revision": "839bd57023c1558945afea70a74fa83c054f35f9", "gate": "PASS"},
+  "pypi": {"szl-inference-gateway": "0.1.0", "szl-router": "1.2.0", "pilot_metadata_hashes": "PASS", "estate_provenance": "INCOMPLETE"},
+  "branch_protection": {"last_verified": "2026-12-03T21:10:03Z", "admin_enforcement": true, "required_approving_review_count": 1, "strict_status_checks": true},
+  "ollama": {"kimi_installed": true, "kimi_loaded_locally": false, "health_probe": "KIMI_READY", "analysis_probe": "TIMEOUT"},
+  "blockers": [
+    "Complete current Cloudflare export is unavailable because the latest Edge/CDP target list has zero Cloudflare URLs and direct dashboard access returns HTTP 403.",
+    "Platform has two non-required failures while its required Analyze check passes.",
+    "Central main receipt publication requires a verified signature. Final receipts are staged on an audit branch for signed review."
+  ],
+  "secrets": "none included"
+}
+
