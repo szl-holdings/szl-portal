@@ -1,0 +1,31 @@
+{
+  "captured_at_utc": "2026-12-04T00:58:08Z",
+  "measurement_label": "MEASURED through authorized Desktop Commander read-only Edge/CDP target listing",
+  "device": "betterwithage",
+  "device_id": "1c6b1e9d-a01b-4556-ae44-5094f2b7d73b",
+  "cdp_endpoint": "http://127.0.0.1:9222/json/list",
+  "target_count": 26,
+  "cloudflare_targets": [],
+  "account_id": "d2d4084c615189c795286ea5eaec2229",
+  "known_zones": ["a-11-oy.com", "a11oy.net"],
+  "direct_dashboard_fetch": {
+    "url": "https://dash.cloudflare.com/d2d4084c615189c795286ea5eaec2229/home",
+    "result": "HTTP 403"
+  },
+  "status": "AUDIT_PARTIAL/HOLD",
+  "complete_current_export": false,
+  "unknown_or_unverified": [
+    "current DNS, routes, redirects, tunnels, Workers, Pages, bindings, Queues, Durable Objects, D1, R2, KV, Access, WAF, Bot Management, Page Shield, Logpush, Analytics, Web Analytics, API tokens, service tokens, and billing",
+    "current Cloudflare deployment source SHA and route binding",
+    "current security receipt and rollback reference"
+  ],
+  "secrets": "none included",
+  "guard": {
+    "c_free_gb": 373.11,
+    "ram_available_gb": 6.28,
+    "commit_used_gb": 62.35,
+    "commit_limit_gb": 74.63,
+    "mode": "SHORT_COMMANDS_ONLY"
+  }
+}
+
