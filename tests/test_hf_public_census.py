@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from unittest.mock import patch
 import unittest
+from email.message import Message
+from io import BytesIO
 
 from szlholdings import inventory
 
@@ -10,7 +12,8 @@ from szlholdings import inventory
 class PublicCensusTests(unittest.TestCase):
     def test_public_hf_lists_three_kinds_including_spaces(self):
         seen = []
-        def source(url, timeout=30):
+        def source(url, timeout=30, *, reject_pagination=False):
+            self.assertTrue(reject_pagination)
             seen.append(url)
             kind = url.split("/api/")[1].split("?")[0]
             return [{"id": f"SZLHOLDINGS/{kind}-fixture", "private": False}]
@@ -33,6 +36,40 @@ class PublicCensusTests(unittest.TestCase):
         with patch.object(inventory, "_get_json", return_value=full):
             with self.assertRaisesRegex(ValueError, "HUB_PUBLIC_CENSUS"):
                 inventory.hf_assets()
+
+    def test_ambiguous_link_headers_are_never_complete(self):
+        class Response(BytesIO):
+            def __init__(self, link):
+                super().__init__(b'[{"id":"SZLHOLDINGS/fixture"}]')
+                self.headers = Message()
+                if link is not None:
+                    self.headers.add_header("Link", link)
+
+        for link in ('<https://huggingface.co/api/models?cursor=abc>; rel="next"',
+                     "malformed", ""):
+            with self.subTest(link=link), patch.object(
+                inventory.urllib.request, "urlopen", return_value=Response(link)
+            ) as request:
+                with self.assertRaisesRegex(ValueError, "HUB_PUBLIC_CENSUS"):
+                    inventory.hf_assets()
+                request.assert_called_once()
+
+        with patch.object(inventory.urllib.request, "urlopen",
+                          side_effect=lambda *a, **kw: Response(None)):
+            self.assertEqual(len(inventory.hf_assets()), 3)
+
+    def test_duplicate_private_and_malformed_public_rows_are_denied(self):
+        for rows in (
+            [{"id": "SZLHOLDINGS/m"}, {"id": "SZLHOLDINGS/m"}],
+            [{"id": "SZLHOLDINGS/m", "private": True}],
+            [{"id": "SZLHOLDINGS/m", "private": None}],
+            [{"id": "SZLHOLDINGS/"}],
+        ):
+            with self.subTest(rows=rows), patch.object(
+                inventory, "_get_json", return_value=rows
+            ):
+                with self.assertRaisesRegex(ValueError, "HUB_PUBLIC_CENSUS"):
+                    inventory.hf_assets()
 
     def test_other_org_asset_is_denied(self):
         with patch.object(inventory, "_get_json", side_effect=[

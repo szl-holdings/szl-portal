@@ -14,9 +14,11 @@ HF_ORG = "SZLHOLDINGS"
 _UA = "szlholdings-sdk/0.1 (+https://github.com/szl-holdings/szl-portal)"
 
 
-def _get_json(url: str, timeout: int = 30):
+def _get_json(url: str, timeout: int = 30, *, reject_pagination: bool = False):
     req = urllib.request.Request(url, headers={"User-Agent": _UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
+        if reject_pagination and r.headers.get_all("Link") is not None:
+            raise ValueError("HUB_PUBLIC_CENSUS_UNAVAILABLE_OR_TRUNCATED")
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -54,15 +56,22 @@ def hf_assets(org: str = HF_ORG) -> dict[str, list[dict]]:
 
     The Hub API returns at most the requested limit. An exactly full page is
     not evidence that the inventory ended, so it cannot be reported complete.
+    Any Link header also leaves this deliberately single-page census unverified.
     """
     out = {}
     for kind in ("models", "datasets", "spaces"):
         url = f"https://huggingface.co/api/{kind}?author={org}&limit=1000"
-        rows = _get_json(url)
-        if (type(rows) is not list or len(rows) >= 1000
-                or any(type(r) is not dict or not isinstance(r.get("id"), str)
-                       or not r["id"].startswith(org + "/") for r in rows)):
+        rows = _get_json(url, reject_pagination=True)
+        if type(rows) is not list or len(rows) >= 1000:
             raise ValueError("HUB_PUBLIC_CENSUS_UNAVAILABLE_OR_TRUNCATED")
+        seen: set[str] = set()
+        for r in rows:
+            if (type(r) is not dict or not isinstance(r.get("id"), str)
+                    or not r["id"].startswith(org + "/")
+                    or len(r["id"]) <= len(org) + 1
+                    or r.get("private", False) is not False or r["id"] in seen):
+                raise ValueError("HUB_PUBLIC_CENSUS_UNAVAILABLE_OR_TRUNCATED")
+            seen.add(r["id"])
         out[kind] = [
             {
                 "id": r["id"],
