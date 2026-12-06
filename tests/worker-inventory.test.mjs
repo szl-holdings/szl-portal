@@ -52,3 +52,19 @@ test('a truncated Hub dimension leaves other dimensions available',async t => {
   assert.deepEqual(result.body.huggingface,{models_public:1,datasets_public:null,spaces_public:1});
   assert.equal(result.writes,0);
 });
+
+for (const [name, rows, headers] of [
+  ['malformed Link', [{id:'SZLHOLDINGS/m'}], {Link:'malformed'}],
+  ['empty Link', [{id:'SZLHOLDINGS/m'}], {Link:''}],
+  ['duplicate ID', [{id:'SZLHOLDINGS/m'}, {id:'SZLHOLDINGS/m'}], {}],
+  ['private row', [{id:'SZLHOLDINGS/m',private:true}], {}],
+  ['invalid visibility', [{id:'SZLHOLDINGS/m',private:null}], {}],
+  ['empty asset name', [{id:'SZLHOLDINGS/'}], {}],
+]) test(name+' denies incomplete Hub counts without caching',async t => {
+  const result=await observe(t,() => Response.json([]), path => path.endsWith('models')
+    ? Response.json(rows,{headers}) : Response.json([]));
+  assert.equal(result.body.huggingface.models_public,null);
+  assert.equal(result.body.huggingface.datasets_public,0);
+  assert.equal(result.cache,'no-store');
+  assert.equal(result.writes,0);
+});

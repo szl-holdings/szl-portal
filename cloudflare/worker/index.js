@@ -79,13 +79,14 @@ async function huggingfaceCounts() {
   async function count(kind) {
     try {
       const response = await fetch(`https://huggingface.co/api/${kind}?author=SZLHOLDINGS&limit=1000`);
-      if (!response.ok || /rel="next"/.test(response.headers.get("Link") || "")) return null;
+      if (!response.ok || response.headers.has("Link")) return null;
       const rows = await response.json();
       if (!Array.isArray(rows) || rows.length >= 1000) return null;
       const ids = new Set();
       for (const row of rows) {
         if (typeof row?.id !== "string" || !row.id.startsWith("SZLHOLDINGS/") ||
-            row.private === true || ids.has(row.id)) return null;
+            row.id.length <= "SZLHOLDINGS/".length ||
+            (Object.hasOwn(row, "private") && row.private !== false) || ids.has(row.id)) return null;
         ids.add(row.id);
       }
       return ids.size;
