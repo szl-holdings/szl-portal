@@ -29,7 +29,7 @@ PR 16 remains merged at `76b7bd6b28d63bf677c2ea7b7782b2c022fbc3ee`.
 - Worker version metadata does not carry immutable Git SHAs.
 - `szlholdings.com` is pending activation.
 - Billing and token inventory endpoints return HTTP 403 because the connected OAuth session lacks accepted scopes.
-- Branch-protection readback returns HTTP 403 through the connected GitHub integration.
+- Desktop Commander `gh` readback succeeded, but protection drift is present. Portal and platform lack admin enforcement, router and asset-registry require zero approvals, and billing has no configured approval count. A named operator is required to apply the minimal PUT updates.
 - Raw-origin authorization and x402 route security remain unproven.
 - Estate-wide PyPI provenance and signed release receipts remain incomplete.
 
@@ -38,5 +38,11 @@ PR 16 remains merged at `76b7bd6b28d63bf677c2ea7b7782b2c022fbc3ee`.
 - [Full current Cloudflare export](cloudflare-export-full-current-2026-12-12.json)
 - [Current Cloudflare alignment receipt](cloudflare-export-current-2026-12-12.json)
 - [Rerun alignment gates](final-alignment-gates-rerun-2026-12-12.json)
+- [Branch protection readback](branch-protection-readback-2026-12-12.json)
 
-No secrets or token values were exported. The only production mutation in this pass was connecting the Pages project to the exact GitHub repository/branch and creating the current-commit deployment. I did not weaken security settings or mark the frontier fully operational because the remaining HOLD gates are still open.
+Kimi advisory `kimi-k3.1-pro:cloud` returned HOLD for the governance settings because a named operator is required. No secrets or token values were exported. The only production mutation in this pass was connecting the Pages project to the exact GitHub repository/branch and creating the current-commit deployment. I did not weaken security settings or mark the frontier fully operational because the remaining HOLD gates are still open.
+
+
+
+
+
