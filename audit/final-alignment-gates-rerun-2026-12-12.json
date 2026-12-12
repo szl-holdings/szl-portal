@@ -1,5 +1,5 @@
 {
-  "captured_at_utc": "2026-12-12T03:00:20Z",
+  "captured_at_utc": "2026-12-12T03:11:12Z",
   "status": "DRIFT/HOLD",
   "frontier": {
     "current_main_heads": {
@@ -50,7 +50,9 @@
     "billing_and_token_scope": "HOLD",
     "raw_origin_route_security": "HOLD",
     "gate": "HOLD",
-    "evidence_file": "cloudflare-export-current-2026-12-12.json"
+    "evidence_file": "cloudflare-export-full-current-2026-12-12.json",
+    "pages_receipt": "cloudflare-export-current-2026-12-12.json",
+    "full_export_sha256": "C9EA41F052E1A9DE0E0AB976F08B19F2FBB9A6FF9C908BF28519131925A7FD9E"
   },
   "hf": {
     "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -78,6 +80,12 @@
     "Raw-origin authorization and x402 route security remain unproven.",
     "Estate-wide PyPI provenance and signed release receipts remain incomplete."
   ],
-  "secrets": "none included"
+  "secrets": "none included",
+  "receipt_publication": {
+    "repository": "szl-holdings/szl-portal",
+    "branch": "audit/2026-12-12-pages-alignment-receipts",
+    "pull_request": 18,
+    "head_commit": "84affa93f69b86e5ba3144daa6af2974d5cd9d21",
+    "state": "OPEN_REVIEW_REQUIRED"
+  }
 }
-
