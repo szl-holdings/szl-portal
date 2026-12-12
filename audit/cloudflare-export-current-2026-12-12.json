@@ -1,0 +1,172 @@
+{
+  "captured_at_utc": "2026-12-12T03:00:20Z",
+  "source": "Desktop Commander guard plus authenticated Cloudflare API session",
+  "desktop_commander": {
+    "device": "betterwithage",
+    "device_id": "0db48ea2-42bb-4903-be97-0244dd293851",
+    "guard": {
+      "c_free_gb": 302.02,
+      "ram_available_gb": 3.22,
+      "commit_used_gb": 51.4,
+      "commit_limit_gb": 54.18,
+      "utc": "2026-12-12T02:58:03Z",
+      "mode": "short_commands_only"
+    },
+    "cdp_endpoint": "UNAVAILABLE",
+    "cloudflare_api_session": "AUTHENTICATED"
+  },
+  "account_id": "d2d4084c615189c795286ea5eaec2229",
+  "inventory_complete": true,
+  "counts": {
+    "zones": 3,
+    "workers": 18,
+    "queues": 2,
+    "durable_objects_namespaces": 1,
+    "kv_namespaces": 2,
+    "r2_buckets": 5,
+    "d1_databases": 2,
+    "pages_projects": 1,
+    "tunnels": 2,
+    "access_apps": 8,
+    "access_service_tokens": 4,
+    "logpush_jobs": 0,
+    "account_rulesets": 1
+  },
+  "zones": [
+    {
+      "name": "a-11-oy.com",
+      "status": "active",
+      "activated_on": "2026-06-27T18:42:14.364403Z"
+    },
+    {
+      "name": "a11oy.net",
+      "status": "active",
+      "activated_on": "2026-07-11T05:13:53.758494Z"
+    },
+    {
+      "name": "szlholdings.com",
+      "status": "pending",
+      "activated_on": null
+    }
+  ],
+  "pages": {
+    "project": "szl-portal",
+    "source": {
+      "type": "github",
+      "owner": "szl-holdings",
+      "repo_name": "szl-portal",
+      "repo_id": "1464593275",
+      "production_branch": "main",
+      "deployments_enabled": true,
+      "production_deployments_enabled": true,
+      "preview_deployment_setting": "all"
+    },
+    "latest_production_deployment_id": "778efb7d-21ca-4009-a2a8-e33cd7336e9b",
+    "latest_production_url": "https://778efb7d.szl-portal.pages.dev",
+    "latest_production_commit": "7a2dcf1493a61aea6e19ff3837b1728412a3fc9e",
+    "commit_dirty": false,
+    "latest_stage": "deploy",
+    "latest_stage_status": "success",
+    "deployment_trigger": "ad_hoc_with_connected_github_source",
+    "deployment_created_on": "2026-12-12T02:58:46.327401Z",
+    "deployment_modified_on": "2026-12-12T02:58:58.589059Z",
+    "deployment_count": 5
+  },
+  "pilot_worker_versions": {
+    "puzzle-frontier-api": {
+      "version": 2,
+      "version_id": "969d96e1-ffef-43b4-b112-d599da81f839",
+      "created_on": "2026-11-18T02:45:20.417689Z"
+    },
+    "szl-portal-inventory": {
+      "version": 5,
+      "version_id": "87a3b97b-75d8-484e-a32d-20ceaddcdd74",
+      "created_on": "2026-12-06T23:19:20.4553Z"
+    },
+    "szl-receipt-gateway": {
+      "version": 7,
+      "version_id": "7448a4b1-a0e1-4748-b483-a20adc4d0651",
+      "created_on": "2026-12-10T14:50:52.567876Z"
+    },
+    "szl-a11oy-governed-inference-a2bbe97e2b1e6719": {
+      "version": 1,
+      "version_id": "d3d568b2-7ba8-4174-b0fe-7007970a3f00",
+      "created_on": "2026-11-17T21:31:50.085697Z"
+    },
+    "szl-mesh": {
+      "version": 1,
+      "version_id": "22e7cc00-387d-4012-a1c1-6a0a17778b53",
+      "created_on": "2026-11-27T03:33:57.499441Z"
+    }
+  },
+  "github_main": {
+    "szl-holdings/szl-router": "6df273bc15ebfd1b89ff48975a282d74e16069cd",
+    "szl-holdings/szl-inference-gateway": "16d6531380f85aac506220445ee5207968998b4e",
+    "szl-holdings/szl-platform": "1b6b1289a07c1fbe0ec30d6bb9b4ab93ff1f5f32",
+    "szl-holdings/szl-billing": "412c1a1a9a5077af1b426dae7908c4a619ee1b76",
+    "szl-holdings/szl-asset-registry": "36d6f357c985ec01c1d44d0d71adc14702b535fc",
+    "szl-holdings/szl-portal": "7a2dcf1493a61aea6e19ff3837b1728412a3fc9e"
+  },
+  "github_required_gate_readback": {
+    "szl-router": {
+      "check_runs": 15,
+      "success": 15
+    },
+    "szl-inference-gateway": {
+      "check_runs": 11,
+      "success": 11
+    },
+    "szl-platform": {
+      "check_runs": 10,
+      "success": 10
+    },
+    "szl-asset-registry": {
+      "check_runs": 4,
+      "success": 4
+    },
+    "szl-portal": {
+      "check_runs": 7,
+      "success": 7
+    },
+    "szl-billing": {
+      "status": "UNKNOWN",
+      "reason": "GitHub API check-runs endpoint returned 404 for the current private commit"
+    }
+  },
+  "hf": {
+    "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "revision": "839bd57023c1558945afea70a74fa83c054f35f9"
+  },
+  "pypi": {
+    "szl-router": {
+      "version": "1.2.1",
+      "wheel_sha256": "aae29022dcd91088455679ac52308530953b8029d02c73734c622879b7a63d8b",
+      "sdist_sha256": "faa03560c46bf112b8669c967ddff5090b990fe75a535ed990a40d829e2a49d9",
+      "requires_python": ">=3.10",
+      "yanked": false
+    },
+    "szl-inference-gateway": {
+      "version": "0.1.0",
+      "wheel_sha256": "4d26f772067f66bf8e273025b65ddeac05ece11fbe7a53a40faebae48e6ea81c",
+      "sdist_sha256": "23ded6fb282326682f2b7edb522aa32887732402f7372c4c07ff60ea15746689",
+      "requires_python": ">=3.12",
+      "yanked": false
+    }
+  },
+  "cloudflare_api_scope_gaps": [
+    "subscriptions returned HTTP 403 authentication error",
+    "billing history returned HTTP 403 authentication error",
+    "user token inventory returned HTTP 403 because the connected OAuth session has no accepted scope",
+    "account token inventory returned HTTP 403 because the connected OAuth session has no accepted scope"
+  ],
+  "status": "DRIFT/HOLD",
+  "hold_reasons": [
+    "Worker version metadata has no immutable Git commit SHA.",
+    "szlholdings.com remains pending and has no activation timestamp.",
+    "Billing and token inventories are blocked by missing OAuth scopes.",
+    "Branch-protection readback is blocked by the connected GitHub integration returning HTTP 403.",
+    "Raw-origin authorization and x402 route security still require route-level proof."
+  ],
+  "secrets_exported": false
+}
+
