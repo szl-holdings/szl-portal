@@ -67,16 +67,19 @@
   },
   "branch_protection": {
     "last_verified": "2026-12-04T16:56:50Z",
-    "current_recheck": "BLOCKED HTTP 403 from connected GitHub integration",
+    "current_recheck": "PASS via Desktop Commander gh api read-only",
     "admin_enforcement": true,
     "required_approving_review_count": 1,
-    "strict_status_checks": true
+    "strict_status_checks": true,
+    "readback_source": "Desktop Commander gh api repos/*/branches/main/protection",
+    "drift_detected": true,
+    "operator_required": true
   },
   "blockers": [
     "Worker version metadata has no immutable Git commit SHA.",
     "szlholdings.com remains pending and has no activation timestamp.",
     "Cloudflare billing and token inventories require OAuth scopes unavailable to the connected session.",
-    "Branch-protection readback is blocked by GitHub integration HTTP 403.",
+    "Pilot branch-protection settings drift from policy and require a named operator to apply minimal PUT updates.",
     "Raw-origin authorization and x402 route security remain unproven.",
     "Estate-wide PyPI provenance and signed release receipts remain incomplete."
   ],
@@ -89,3 +92,4 @@
     "state": "OPEN_REVIEW_REQUIRED"
   }
 }
+
