@@ -35,8 +35,8 @@ PR 16 remains merged at `76b7bd6b28d63bf677c2ea7b7782b2c022fbc3ee`.
 
 ## Evidence
 
-- [Current Cloudflare export](cloudflare-export-current-2026-12-12.json)
+- [Full current Cloudflare export](cloudflare-export-full-current-2026-12-12.json)
+- [Current Cloudflare alignment receipt](cloudflare-export-current-2026-12-12.json)
 - [Rerun alignment gates](final-alignment-gates-rerun-2026-12-12.json)
 
 No secrets or token values were exported. The only production mutation in this pass was connecting the Pages project to the exact GitHub repository/branch and creating the current-commit deployment. I did not weaken security settings or mark the frontier fully operational because the remaining HOLD gates are still open.
-
