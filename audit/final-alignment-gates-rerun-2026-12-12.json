@@ -1,0 +1,83 @@
+{
+  "captured_at_utc": "2026-12-12T03:00:20Z",
+  "status": "DRIFT/HOLD",
+  "frontier": {
+    "current_main_heads": {
+      "szl-router": "6df273bc15ebfd1b89ff48975a282d74e16069cd",
+      "szl-inference-gateway": "16d6531380f85aac506220445ee5207968998b4e",
+      "szl-platform": "1b6b1289a07c1fbe0ec30d6bb9b4ab93ff1f5f32",
+      "szl-billing": "412c1a1a9a5077af1b426dae7908c4a619ee1b76",
+      "szl-asset-registry": "36d6f357c985ec01c1d44d0d71adc14702b535fc",
+      "szl-portal": "7a2dcf1493a61aea6e19ff3837b1728412a3fc9e"
+    },
+    "required_gate_readback": {
+      "szl-router": "PASS 15/15",
+      "szl-inference-gateway": "PASS 11/11",
+      "szl-platform": "PASS 10/10",
+      "szl-asset-registry": "PASS 4/4",
+      "szl-portal": "PASS 7/7",
+      "szl-billing": "PASS push workflow run 47718952673, ci #117"
+    }
+  },
+  "pr16": {
+    "state": "MERGED",
+    "merge_commit": "76b7bd6b28d63bf677c2ea7b7782b2c022fbc3ee"
+  },
+  "cloudflare": {
+    "account_id": "d2d4084c615189c795286ea5eaec2229",
+    "authenticated_api": true,
+    "desktop_commander_device": "0db48ea2-42bb-4903-be97-0244dd293851",
+    "cdp_endpoint": "UNAVAILABLE",
+    "inventory_complete": true,
+    "zones": 3,
+    "workers": 18,
+    "queues": 2,
+    "durable_objects_namespaces": 1,
+    "kv_namespaces": 2,
+    "r2_buckets": 5,
+    "d1_databases": 2,
+    "pages_projects": 1,
+    "tunnels": 2,
+    "access_apps": 8,
+    "service_tokens": 4,
+    "pages_source": "szl-holdings/szl-portal@main",
+    "pages_latest_deployment_id": "778efb7d-21ca-4009-a2a8-e33cd7336e9b",
+    "pages_latest_commit": "7a2dcf1493a61aea6e19ff3837b1728412a3fc9e",
+    "pages_commit_dirty": false,
+    "pages_latest_stage": "deploy/success",
+    "source_alignment": "PASS",
+    "zone_activation": "szlholdings.com pending",
+    "billing_and_token_scope": "HOLD",
+    "raw_origin_route_security": "HOLD",
+    "gate": "HOLD",
+    "evidence_file": "cloudflare-export-current-2026-12-12.json"
+  },
+  "hf": {
+    "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "revision": "839bd57023c1558945afea70a74fa83c054f35f9",
+    "gate": "PASS"
+  },
+  "pypi": {
+    "szl-router": "1.2.1",
+    "szl-inference-gateway": "0.1.0",
+    "pilot_metadata": "PASS",
+    "estate_provenance": "INCOMPLETE"
+  },
+  "branch_protection": {
+    "last_verified": "2026-12-04T16:56:50Z",
+    "current_recheck": "BLOCKED HTTP 403 from connected GitHub integration",
+    "admin_enforcement": true,
+    "required_approving_review_count": 1,
+    "strict_status_checks": true
+  },
+  "blockers": [
+    "Worker version metadata has no immutable Git commit SHA.",
+    "szlholdings.com remains pending and has no activation timestamp.",
+    "Cloudflare billing and token inventories require OAuth scopes unavailable to the connected session.",
+    "Branch-protection readback is blocked by GitHub integration HTTP 403.",
+    "Raw-origin authorization and x402 route security remain unproven.",
+    "Estate-wide PyPI provenance and signed release receipts remain incomplete."
+  ],
+  "secrets": "none included"
+}
+
