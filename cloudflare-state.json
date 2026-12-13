@@ -1,0 +1,181 @@
+{
+ "schema": "szl.cloudflare.state/v1",
+ "captured_utc": "2026-12-13T22:21:38.056Z",
+ "captured_by": "Vibe CTO seat, device dc_e8b5 (wrangler OAuth, read-only calls)",
+ "account": {
+  "id": "d2d4084c615189c795286ea5eaec2229",
+  "email": "stephenlutar2@gmail.com",
+  "oauth_scopes": [
+   "user:read",
+   "account:read",
+   "workers:write",
+   "workers_kv:write",
+   "workers_routes:write",
+   "workers_scripts:write",
+   "workers_tail:read",
+   "d1:write",
+   "pages:write",
+   "zone:read",
+   "ssl_certs:write",
+   "ai:write",
+   "ai-search:write",
+   "queues:write",
+   "pipelines:write"
+  ]
+ },
+ "zones": [
+  {
+   "name": "a-11-oy.com",
+   "id": "27911fb3d5ed874fdd4e844ed7f5e248",
+   "status": "active",
+   "nameservers": [
+    "simon.ns.cloudflare.com",
+    "desiree.ns.cloudflare.com"
+   ]
+  },
+  {
+   "name": "a11oy.net",
+   "id": "6893093cd089c9994349bc16b0906006",
+   "status": "active"
+  },
+  {
+   "name": "szlholdings.com",
+   "id": "15a4ffb456d3d37d0cd139893f233546",
+   "status": "pending",
+   "nameservers_at_registrar": [
+    "ns-cloud-b1.googledomains.com",
+    "ns-cloud-b2.googledomains.com",
+    "ns-cloud-b3.googledomains.com",
+    "ns-cloud-b4.googledomains.com"
+   ],
+   "a_record": "34.111.179.208",
+   "https": "TLS handshake fails (no certificate for the host)",
+   "note": "the zone sits in Cloudflare in pending state while the registrar still delegates to Google Cloud DNS, so the domain serves nothing usable"
+  }
+ ],
+ "workers": [
+  "curation-atlas@2026-12-13T22:02:24Z",
+  "puzzle-frontier@2026-11-19T10:10:39Z",
+  "puzzle-frontier-api@2026-11-18T02:45:22Z",
+  "szl-a11oy-governed-inference-a2bbe97e2b1e6719@2026-12-12T16:43:56Z",
+  "szl-a11oy-product-edge-v4-2dde88b4595bd0e1@2026-12-12T17:25:06Z",
+  "szl-agents-studio-store@2026-11-13T02:11:02Z",
+  "szl-alert-relay@2026-11-18T06:50:14Z",
+  "szl-cosmos-holo@2026-12-12T21:35:53Z",
+  "szl-cram-solver@2026-12-12T11:31:52Z",
+  "szl-email-sender@2026-11-29T23:57:40Z",
+  "szl-evidence-snapshot@2026-11-12T16:38:42Z",
+  "szl-inference-guard@2026-12-13T21:06:05Z",
+  "szl-mesh@2026-11-27T03:33:57Z",
+  "szl-outside-monitor@2026-11-27T02:46:02Z",
+  "szl-pay-alias@2026-12-06T12:55:50Z",
+  "szl-portal-inventory@2026-12-06T23:19:21Z",
+  "szl-receipt-gateway@2026-12-12T16:43:56Z",
+  "szl-revenue-tracker@2026-12-13T00:33:37Z"
+ ],
+ "routes": {
+  "a-11-oy.com": [
+   "api.a-11-oy.com/v1/evidence-snapshot -> szl-evidence-snapshot",
+   "atlas.a-11-oy.com/* -> curation-atlas",
+   "a-11-oy.com/api/a11oy/v1/* -> szl-revenue-tracker",
+   "a-11-oy.com/v1/* -> szl-revenue-tracker",
+   "a-11-oy.com/* -> szl-a11oy-product-edge-v4-2dde88b4595bd0e1",
+   "www.a-11-oy.com/* -> szl-a11oy-product-edge-v4-2dde88b4595bd0e1",
+   "a-11-oy.com/api/v2/* -> szl-a11oy-governed-inference-a2bbe97e2b1e6719",
+   "a-11-oy.com/api/estate/* -> szl-receipt-gateway",
+   "inference.a-11-oy.com/v1/* -> szl-inference-guard",
+   "inference.a-11-oy.com/* -> szl-inference-guard"
+  ],
+  "a11oy.net": [
+   "a11oy.net/api/estate/* -> szl-receipt-gateway",
+   "www.a11oy.net/* -> szl-a11oy-product-edge-v4-2dde88b4595bd0e1",
+   "a11oy.net/v1/* -> szl-revenue-tracker",
+   "a11oy.net/api/a11oy/v1/* -> szl-revenue-tracker"
+  ]
+ },
+ "secrets_by_worker": {
+  "szl-revenue-tracker": [
+   "VISITOR_KEY_SECRET"
+  ],
+  "szl-pay-alias": [],
+  "szl-a11oy-product-edge-v4-2dde88b4595bd0e1": [],
+  "szl-a11oy-governed-inference-a2bbe97e2b1e6719": []
+ },
+ "source_scan": [
+  {
+   "worker": "szl-revenue-tracker",
+   "bytes": 31107,
+   "counts": {
+    "stripe": 0,
+    "checkout": 0,
+    "price_": 0,
+    "subscription": 0,
+    "x402": 0,
+    "payment": 0,
+    "usd": 0
+   },
+   "reading": "the worker that owns every /v1/* money route contains no payment code and no Stripe reference. It is a visitor-key telemetry worker: VISITOR_KEY_SECRET, 32-hex visitor key, allowlisted paths, everything else refused (verified: GET /v1/ returns {\"status\":\"NOT_FOUND\",\"reason\":\"undeclared path refused SPA fallback\"})."
+  },
+  {
+   "worker": "szl-a11oy-product-edge-v4-2dde88b4595bd0e1",
+   "bytes": 7584,
+   "counts": {
+    "stripe": 0,
+    "checkout": 0,
+    "price": 0,
+    "payment": 0
+   },
+   "reading": "the product edge serves the marketing front door and has no purchase path either."
+  },
+  {
+   "worker": "szl-pay-alias",
+   "bytes": 510,
+   "counts": {
+    "stripe": 0,
+    "checkout": 0,
+    "price": 0,
+    "payment": 0
+   },
+   "reading": "530 bytes named like a payment alias, with no payment code and no secrets. The name is not the function."
+  }
+ ],
+ "http_probes": [
+  {
+   "url": "https://a-11-oy.com/",
+   "status": 200,
+   "bytes": 92292,
+   "note": "product front door, Apache-2.0 SPDX header"
+  },
+  {
+   "url": "https://a-11-oy.com/v1/",
+   "status": 404,
+   "body": "{\"status\":\"NOT_FOUND\",\"path\":\"/v1/\",\"reason\":\"undeclared path refused SPA fallback\"}"
+  },
+  {
+   "url": "https://a-11-oy.com/api/estate/health",
+   "status": 403,
+   "note": "Cloudflare managed challenge (\"Just a moment\"), reachable and protected"
+  },
+  {
+   "url": "https://inference.a-11-oy.com/health",
+   "status": 200,
+   "note": "up, empty body; the earlier UNKNOWN came from a reader that refuses automated access, not from downtime"
+  },
+  {
+   "url": "https://a11oy.net/",
+   "status": 200,
+   "bytes": 121802
+  },
+  {
+   "url": "https://szlholdings.com/",
+   "status": "TLS failure",
+   "note": "no certificate; matches the pending zone"
+  }
+ ],
+ "conclusion": "Nothing in the estate can take money today, and it is not one blocker but four stacked ones: the Stripe account is sandbox (livemode=false, 0 charges); the checkout catalog has a duplicate $1 price and no default_price; the workers that own the /v1/* money routes contain no payment code and hold no Stripe credential; and szlholdings.com is still delegated to Google Cloud DNS so that brand does not resolve over HTTPS. The price metadata phrase \"monetized on cloudflare 2026-12-09\" describes an intention that no deployed artifact implements.",
+ "evidence_limits": [
+  "worker source read via the account API with the operator OAuth token (read-only scopes used: workers/scripts read, zone read)",
+  "secret names only, values never read or printed",
+  "no client-side bundle inspection, so a purchase path inside the product HTML/JS was not audited"
+ ]
+}
