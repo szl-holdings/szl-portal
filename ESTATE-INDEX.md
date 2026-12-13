@@ -20,7 +20,7 @@ Machine-readable twin: [`estate-index.json`](estate-index.json) (85 KB, 256 repo
 - **49 repos** declare `Backing repo for HF Space SZLHOLDINGS/x`, and **49/49 targets resolve**. The convention works everywhere it is used.
 - **Only 49 of 92 Spaces** carry that declaration. The other 43 are matched by name only.
 - **6 public Spaces have no GitHub source**: `estate-release-heatmap`, `estate-ops-dashboard`, `leanproof-heatmap`, `trace-receipts`, `commander-bridge`, `gate-replay`.
-- **5 repos advertise a Space that 404s**: `szl-portal` → `SZLHOLDINGS/szl-portal`; `cosmos` → `SZLHOLDINGS/cosmos` (live name is `szl-cosmos`); `szl-vertical-portal` → `SZLHOLDINGS/szl-vertical-portal` (live surface is `vertical-services`); `khipu-lab`; `energy-attest-holo`.
+- **5 repos advertised a Space that 404s. Two are now fixed**: `szl-portal` → `https://a-11-oy.com` and `szl-vertical-portal` → `spaces/SZLHOLDINGS/vertical-services`, both verified by readback at 22:19Z. The other three (`cosmos` → `szl-cosmos`, `khipu-lab`, `energy-attest-holo`) are **archived**, and GitHub refuses metadata writes on archived repos (HTTP 403 "Repository was archived so is read-only"), so they can only be corrected by unarchive → patch → re-archive, which I did not do to frozen repos.
 - **35/35 archived repos** do carry a canonical pointer. The two that look dangling are description-truncation artifacts, not broken links.
 
 ## Corrections to v1 of this register, made the same day
@@ -43,12 +43,25 @@ The three corrections share one cause: a name-level inference was written down a
 
 Account `acct_1UdTE6LeeAzTrIq5` reports `livemode=false` and zero charges: **the catalog is real and the rail is not.** The $1 price is active on the same product as the $250 price, and no product pins a default, so a checkout can resolve to a dollar. Live surfaces verified by HTTP: `a-11-oy.com` and `a11oy.net`; `inference.a-11-oy.com/health` was unreadable from this seat, which is **UNKNOWN, not downtime**.
 
+## Edge and money, verified (22:21Z)
+
+| Layer | State |
+|---|---|
+| Stripe account | sandbox: `livemode=false`, **0 charges** |
+| Stripe catalog | 5 prices, duplicate active monthly prices on Inference Pro ($250 and **$1**), **0 products with `default_price`** |
+| Edge code | `szl-revenue-tracker` owns every `/v1/*` money route on both domains and contains **0** occurrences of `stripe`, `checkout`, `price_`, `payment`, `usd`; its only secret is `VISITOR_KEY_SECRET` |
+| DNS | `szlholdings.com` zone is **pending**, registrar still delegates to Google Cloud DNS, A record `34.111.179.208`, HTTPS fails TLS |
+
+Live and verified: `a-11-oy.com` 200, `a11oy.net` 200, `inference.a-11-oy.com/health` 200 (the earlier UNKNOWN was a reader refusal, not downtime), `/api/estate/*` behind a managed challenge, 18 workers deployed. `GET /v1/` returns `{"status":"NOT_FOUND","reason":"undeclared path refused SPA fallback"}`.
+
+Full detail: [`cloudflare-state.json`](cloudflare-state.json) (zones, workers, both route tables, secret names, source scans) and the appended verified-state section of [`MONETIZATION.md`](MONETIZATION.md).
+
 ## Owner-action queue
 
 | # | Action | Why it cannot be done from a seat |
 |---|---|---|
 | 1 | Stripe: complete live activation, archive the $1 price, set `default_price` on all three products | The Stripe connector exposes no write tools |
-| 2 | Connect Cloudflare (zone + `szl-revenue-tracker`) or publish the worker receipt | No Cloudflare connector exists in this seat, so edge state stays UNKNOWN |
+| 2 | Decide the fate of `szlholdings.com`: delegate it to Cloudflare or delete the zone | The zone is pending because the registrar still points at Google Cloud DNS; only the registrar can change that |
 | 3 | Repo settings batch: 5 dead homepages, ≤1 topic on 80 repos, backfill the 6 orphan Spaces | The GitHub connector has 46 tools and none writes repository settings |
 | 4 | HF visibility and naming decree, then a batch after a Space → model dependency check | A business call, and a blind visibility flip can break live Spaces |
 | 5 | PyPI publishing for the 6 undistributed repos | No PyPI token in this seat; `szl-portal` already documents the Trusted Publishing path |
