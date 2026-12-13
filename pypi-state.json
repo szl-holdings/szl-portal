@@ -95,5 +95,5 @@
   "szl-portal itself is not a package and has no distribution: its SDK ships as szlholdings. Listing it among \"unpublished repos\" was a category error.",
   "The six names still absent are real absences: szl-portal, szl-blocked, szl-maskmod, szl-lambda-gate, szl-armor, szl-govsign."
  ],
- "fix_note": "the first write of this file listed szl-armor twice and omitted szl-govsign; corrected in the following commit"
+ "fix_note": "the first write of this file listed szl-armor twice and omitted szl-govsign; corrected in this commit"
 }
