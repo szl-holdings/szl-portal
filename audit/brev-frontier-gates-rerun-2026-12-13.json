@@ -1,0 +1,96 @@
+{
+  "schema": "szl.brev-frontier-gates-rerun.v1",
+  "observed_utc": "2026-12-13T14:51:18Z",
+  "source": "Desktop Commander and GitHub read-only connectors",
+  "brev": {
+    "device": "betterwithage",
+    "device_id": "0db48ea2-42bb-4903-be97-0244dd293851",
+    "organization": "stephen-902dc6-ov4v",
+    "workspace": "blackwell",
+    "workspace_id": "zaguxuqbem",
+    "status": "RUNNING",
+    "build_status": "COMPLETED",
+    "shell_status": "READY",
+    "health_status": "HEALTHY",
+    "instance_type": "g7e.8xlarge",
+    "gpu": "RTX PRO Server 6000",
+    "cli_healthcheck": "Healthy!",
+    "healthcheck_exit_code": 0,
+    "start_requested": true,
+    "start_verified": true
+  },
+  "pilot_heads": {
+    "szl-router": {
+      "sha": "6df273bc15ebfd1b89ff48975a282d74e16069cd",
+      "workflows": [
+        ["Secret Scan (Gitleaks)", 48810222544, "success"],
+        ["SBOM", 48810222762, "success"],
+        ["Trivy", 48810222771, "success"],
+        ["CodeQL", 48810222503, "success"],
+        ["CI", 48810222621, "success"],
+        ["Scorecard", 48810222865, "success"]
+      ]
+    },
+    "szl-inference-gateway": {
+      "sha": "16d6531380f85aac506220445ee5207968998b4e",
+      "workflows": [
+        ["CodeQL", 46860487564, "success"],
+        ["ci", 46860487866, "success"],
+        ["Scorecard supply-chain security", 46860487716, "success"]
+      ]
+    },
+    "szl-platform": {
+      "sha": "1b6b1289a07c1fbe0ec30d6bb9b4ab93ff1f5f32",
+      "workflows": [
+        ["CodeQL", 48296089987, "success"],
+        ["ci", 48296090014, "success"],
+        ["Trivy filesystem scan", 48296090034, "success"],
+        ["Scorecard", 48296090050, "success"],
+        ["Secret Scan (Gitleaks)", 48296089986, "success"],
+        ["SBOM generation", 48296089996, "success"]
+      ]
+    },
+    "szl-billing": {
+      "sha": "412c1a1a9a5077af1b426dae7908c4a619ee1b76",
+      "workflows": [["ci", 47718952673, "success"]]
+    },
+    "szl-asset-registry": {
+      "sha": "36d6f357c985ec01c1d44d0d71adc14702b535fc",
+      "workflows": [
+        ["SBOM generation", 48240485028, "success"],
+        ["validate", 48240485138, "success"],
+        ["Trivy filesystem scan", 48240485022, "success"],
+        ["Secret Scan (Gitleaks)", 48240485110, "success"]
+      ]
+    },
+    "szl-portal": {
+      "sha": "7a2dcf1493a61aea6e19ff3837b1728412a3fc9e",
+      "workflows": [
+        ["ci", 47938187962, "success"],
+        ["Secret Scan (Gitleaks)", 47938187725, "success"],
+        ["Scorecard supply-chain security", 47938187869, "success"],
+        ["CodeQL", 47938187889, "success"],
+        ["SBOM generation", 47938187860, "success"],
+        ["Trivy filesystem scan", 47938187879, "success"]
+      ]
+    }
+  },
+  "pilot_ci_gate": "PASS",
+  "overall_status": "DRIFT/HOLD",
+  "remaining_blockers": [
+    "Worker version metadata lacks an immutable Git commit SHA.",
+    "szlholdings.com remains pending with no activation timestamp.",
+    "Cloudflare billing and token inventory scopes remain unavailable.",
+    "Pilot branch protection still has policy drift and requires a named operator.",
+    "Raw-origin authorization and x402 route security remain unproven.",
+    "Estate-wide PyPI provenance and signed release receipts remain incomplete."
+  ],
+  "mutations": {
+    "brev_workspace_started": true,
+    "github_changes": false,
+    "cloudflare_changes": false,
+    "branch_protection_changes": false,
+    "existing_processes_stopped": false
+  }
+}
+
