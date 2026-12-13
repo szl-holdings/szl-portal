@@ -12,7 +12,7 @@ Machine-readable twin: [`estate-index.json`](estate-index.json) (85 KB, 256 repo
 | Hugging Face datasets | **204** (178 public) |
 | Hugging Face Spaces | **92** (87 public; 74 docker / 9 gradio / 9 static) |
 | Hugging Face collections | 22 |
-| PyPI packages live | 13 |
+| PyPI packages live | **15** (includes `szl-kernels 0.2.0` and `szlholdings 0.1.0`) |
 | Stripe | 3 products, 5 prices, 1 payment link, **0 charges, livemode=false** |
 
 ## Alignment, stated exactly
@@ -29,7 +29,10 @@ Machine-readable twin: [`estate-index.json`](estate-index.json) (85 KB, 256 repo
 2. **H6 was overstated.** PyPI `szl-mesh 0.1.0` has always declared `License-Expression: Apache-2.0`. The defect was a repository with no `LICENSE` file and no `README`, not unlicensed software. Fixed in commits `0595c937` (LICENSE) and `dc333558` (README).
 3. **H5 was mis-scoped.** All seven zero-byte repos are **already archived**; the residual is cosmetic. Only `szl-mesh` was a live repo with no README, and that is now fixed.
 
-The three corrections share one cause: a name-level inference was written down as a finding. The register now only contains rows that were verified by reading the artifact.
+4. **P1 corrected again, and the PyPI count moved from 13 to 15.** `szl-kernels` is published at `0.2.0` (4 files), not an empty project page. `szlholdings` `0.1.0` has been on PyPI since **2026-11-30**, which supersedes the `szl-portal` README note that recorded a 404 on 2026-11-19. The README has been corrected (`7b971345`), and `szl-portal` was never "unpublished" in the first place: its SDK ships as `szlholdings`.
+5. The six names that are genuinely absent: `szl-portal`, `szl-blocked`, `szl-maskmod`, `szl-lambda-gate`, `szl-armor`, `szl-govsign`. Full probe in [`pypi-state.json`](pypi-state.json).
+
+The five corrections share one cause: a name-level inference was written down as a finding. The register now only contains rows that were verified by reading the artifact.
 
 ## Money path
 
