@@ -18,7 +18,7 @@ required.
 |---|---|---|
 | Frontend | `frontend/` | investor/dev portal (static, Cloudflare Pages-ready) |
 | Backend | `backend/` | FastAPI estate inventory API (source in repo; not deployed) |
-| Python SDK | `src/szlholdings/` | `szlholdings` package source (PyPI publish owner-gated) |
+| Python SDK | `src/szlholdings/` | `szlholdings` package source, published to PyPI as `0.1.0` |
 | Edge API | `cloudflare/worker/` | Cloudflare Worker mirror kit (deploy owner-gated) |
 | Alignment | `ALIGNMENT.md` + bundled snapshot | GitHub ↔ Hugging Face source map, provenance-labeled |
 | Delivery kit | `INVESTOR.md` `DEVELOPER.md` `MONETIZATION.md` `cloudflare/RUNBOOK.md` | investor brief, dev quickstart, revenue model, deploy runbook |
@@ -30,7 +30,7 @@ required.
 |---|---|---|
 | Link index (this README) | **PRESENT** | this file |
 | FastAPI backend | **SOURCE_PRESENT_IN_REPO** (PR #2); not deployed — any public service is owner-gated | `backend/app.py` |
-| `szlholdings` Python SDK (PyPI) | **SOURCE_PRESENT_IN_REPO**; **NOT_PUBLISHED** (`pypi.org/project/szlholdings` 404 on 2026-11-19); first publish needs owner pending-publisher registration + GitHub Release v0.1.0 | `src/szlholdings/` |
+| `szlholdings` Python SDK (PyPI) | **PUBLISHED** `0.1.0` on 2026-11-30 (`pypi.org/project/szlholdings`, wheel + sdist verified 2026-12-13); the earlier NOT_PUBLISHED note, which recorded a 404 on 2026-11-19, is superseded | `src/szlholdings/` |
 | Cloudflare Pages/Worker mirror | **KIT_PRESENT_IN_REPO**; NOT_DEPLOYED — billing and DNS are owner-only per doctrine | `cloudflare/` |
 | Monetization docs | **PRESENT** in this repo | `MONETIZATION.md` |
 
@@ -66,7 +66,7 @@ graph LR
 
 - Build with source: [github.com/szl-holdings](https://github.com/szl-holdings)
 - Hub inventory: [huggingface.co/SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS)
-- This repo's SDK: `pip install -e .` then `pytest` (network-free smoke tests); PyPI publish path is tokenless Trusted Publishing (see `.github/workflows/publish-pypi.yml`)
+- This repo's SDK: `pip install szlholdings==0.1.0` (published), or `pip install -e .` then `pytest` for source work; publish path is tokenless Trusted Publishing (see `.github/workflows/publish-pypi.yml`)
 - Receipts spec for integrators: [governed-receipt-spec](https://github.com/szl-holdings/governed-receipt-spec)
 
 ## Use limits
