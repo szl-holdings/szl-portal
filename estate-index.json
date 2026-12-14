@@ -3431,11 +3431,20 @@
    "owner": "—"
   },
   {
+   "id": "M4",
    "severity": "medium",
    "finding": "szlholdings.com is a zone in the account and it is PENDING: registrar still delegates to ns-cloud-b1..b4.googledomains.com, A 34.111.179.208, HTTPS fails at TLS.",
    "fix": "change nameservers at the registrar; nothing Cloudflare-side can fix a delegation",
    "owner": "OWNER (registrar login)",
    "class": "money"
+  },
+  {
+   "id": "A8",
+   "class": "alignment",
+   "severity": "low",
+   "finding": "Two of the three frozen pointers are renames, not deaths (cosmos -> szl-cosmos, vertical-portal -> vertical-services).",
+   "fix": "correct the pointer whenever an archived repo is unarchived for any other reason",
+   "owner": "opportunistic"
   }
  ],
  "gaps_v2_superseded": true,
