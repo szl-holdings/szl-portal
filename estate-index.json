@@ -1,19 +1,19 @@
 {
- "schema": "szl.estate.index/v2",
- "generated_utc": "2026-12-13T22:14:24.431Z",
- "generated_by": "Vibe CTO seat (device dc_e8b5 / betterwithage)",
+ "schema": "szl.estate.index/v3",
+ "generated_utc": "2026-12-13T23:05:00.000Z",
+ "generated_by": "Vibe CTO seat (device rail betterwithage) — v3 supersedes v2 after LAP240 edge read and LAP242 homepage batch",
  "method": "GitHub search API (3 pages, every repo in org szl-holdings), HF listing search, PyPI JSON, Stripe API reads, live HTTP reads. Metadata only, no sampling.",
  "counts": {
-  "github_repos": 256,
+  "github_repos": 265,
   "public": 225,
   "private": 31,
   "archived": 35,
   "unlicensed": 7,
   "zero_byte": 7,
   "no_language": 13,
-  "homepage_a11oy": 108,
-  "homepage_hf_orgroot": 26,
-  "homepage_none": 13,
+  "homepage_a11oy": 134,
+  "homepage_hf_orgroot": 1,
+  "homepage_none": 16,
   "hf_models": 234,
   "hf_models_public": 140,
   "hf_datasets": 204,
@@ -21,51 +21,23 @@
   "hf_spaces": 92,
   "hf_spaces_public": 87,
   "hf_collections": 22,
-  "pypi_live": 13,
+  "pypi_live": 15,
   "stripe_products": 3,
   "stripe_prices": 5,
   "stripe_charges": 0,
-  "stripe_livemode": false
+  "stripe_livemode": false,
+  "homepage_static_hf_space": 5,
+  "homepage_artifact_other": 109,
+  "hf_kernels_public": 14
  },
  "surfaces": {
   "spaces_with_declared_backing_repo": 49,
   "spaces_total": 92,
   "spaces_bound_by_name_only": 43,
-  "orphan_spaces_without_github_source": [
-   "estate-release-heatmap",
-   "estate-ops-dashboard",
-   "leanproof-heatmap",
-   "trace-receipts",
-   "commander-bridge",
-   "gate-replay"
-  ],
-  "repos_pointing_at_missing_space": [
-   {
-    "repo": "szl-portal",
-    "target": "SZLHOLDINGS/szl-portal",
-    "real_surface": null
-   },
-   {
-    "repo": "cosmos",
-    "target": "SZLHOLDINGS/cosmos",
-    "real_surface": "szl-cosmos"
-   },
-   {
-    "repo": "szl-vertical-portal",
-    "target": "SZLHOLDINGS/szl-vertical-portal",
-    "real_surface": "vertical-services"
-   },
-   {
-    "repo": "khipu-lab",
-    "target": "SZLHOLDINGS/khipu-lab",
-    "real_surface": null
-   },
-   {
-    "repo": "energy-attest-holo",
-    "target": "SZLHOLDINGS/energy-attest-holo",
-    "real_surface": null
-   }
-  ]
+  "orphan_spaces_without_github_source": [],
+  "repos_pointing_at_missing_space": [],
+  "orphan_spaces_note": "CORRECTED in v3: the six Spaces previously listed as source-less all HAVE a same-name repo (gate-replay, trace-receipts, commander-bridge, leanproof-heatmap, estate-ops-dashboard, estate-release-heatmap). The bind was never declared; all six repos now carry their Space URL as homepage (LAP242).",
+  "repos_pointing_at_missing_space_note": "CORRECTED in v3: 2 repointed (szl-portal, szl-vertical-portal, LAP240), 3 frozen in archived repos with HTTP 403 (cosmos, khipu-lab, energy-attest-holo)."
  },
  "corrections_to_v1": [
   {
@@ -220,33 +192,39 @@
  "owner_actions": [
   {
    "n": 1,
-   "what": "Stripe live activation + archive the $1 price + set default_price on 3 products",
-   "why": "nothing is purchasable today and one active price can sell Pro for $1",
-   "blocked_by": "Stripe connector is read-only (4 tools: feedback, analytics, search, docs)"
+   "what": "Stripe live activation, then archive the $1 price and pin default_price on 3 products",
+   "why": "nothing is purchasable and one active price can sell Pro for $1",
+   "blocked_by": "Stripe connector is read-only (4 tools); no key on the device"
   },
   {
    "n": 2,
-   "what": "Connect Cloudflare (zone + szl-revenue-tracker worker) or paste its receipt",
-   "why": "edge/DNS/x402 monetization state is UNKNOWN, and price metadata claims it is already fronted",
-   "blocked_by": "no Cloudflare connector in this seat"
+   "what": "Hand the seat a restricted Stripe key after activation",
+   "why": "the checkout route can then be built and proven with one real credit-pack charge",
+   "blocked_by": "needs live mode first"
   },
   {
    "n": 3,
-   "what": "Repo settings batch: 5 dead homepages, 80 repos with ≤1 topic, 6 orphan Space backfills",
-   "why": "alignment is a settings fact, not a file fact",
-   "blocked_by": "the GitHub connector has 46 tools and none writes repository settings"
+   "what": "Change szlholdings.com nameservers at the registrar",
+   "why": "the zone is pending and TLS fails; a fourth domain is carried as if live",
+   "blocked_by": "registrar login"
   },
   {
    "n": 4,
-   "what": "HF visibility + naming decree (then a batch, after a Space→model dependency check)",
-   "why": "140 public models dilute the release surface, but a blind flip can break live Spaces",
-   "blocked_by": "OWNER decision; HF connector write returns Authorization error"
+   "what": "HF visibility + naming decree after a Space->model dependency check",
+   "why": "140 public models and 31 salad-* dilute the release surface",
+   "blocked_by": "OWNER decision"
   },
   {
    "n": 5,
-   "what": "PyPI publishing for the 6 undistributed repos, when they are meant to ship",
-   "why": "estate consistency, not urgency",
+   "what": "PyPI publishing for the 6 undistributed repos",
+   "why": "estate consistency; four already ship as HF kernels",
    "blocked_by": "no PyPI token in this seat"
+  },
+  {
+   "n": 6,
+   "what": "Unarchive the 6 frozen repos if their pointers matter",
+   "why": "3 dead Space links + 5 dead static hosts + 1 org root sit behind archive state",
+   "blocked_by": "archive state is a platform wall (403 on PATCH)"
   }
  ],
  "repos": [
@@ -3321,6 +3299,303 @@
    "topics": 9,
    "pushed_at": "2026-12-12T14:28:40Z",
    "default_branch": "main"
+  }
+ ],
+ "gaps_v3": [
+  {
+   "id": "M1",
+   "class": "money",
+   "severity": "critical",
+   "finding": "Money is blocked four times over and only the first is a switch: (1) Stripe livemode=false, 0 charges; (2) duplicate $1/mo price and default_price=null on all 3 products; (3) NO payment code on any worker owning /v1/* and no Stripe credential at the edge; (4) szlholdings.com pending with failing TLS.",
+   "fix": "owner activates live mode; then one restricted key + one checkout route on szl-revenue-tracker; archive the $1 price and pin default_price",
+   "owner": "OWNER (dashboard) for activation; then 1 worker deploy (LAP240 measured the edge; see edge_state)"
+  },
+  {
+   "id": "M2",
+   "class": "money",
+   "severity": "high",
+   "finding": "Two ACTIVE monthly prices on SZL Governed Inference Pro ($250 and $1) and default_price=null on all 3 products, so checkout can resolve to a dollar.",
+   "fix": "archive the $1 price; set default_price on all 3 products",
+   "owner": "OWNER (dashboard)"
+  },
+  {
+   "id": "M3",
+   "class": "money",
+   "severity": "high",
+   "finding": "RESOLVED, AND WORSE THAN THE UNKNOWN: price metadata asserts fronted_by cloudflare-worker szl-revenue-tracker. That worker exists and is routed to /v1/* and /api/a11oy/v1/*, is 31,107 B, and contains zero occurrences of stripe, checkout, price_, payment or usd. Its only secret is VISITOR_KEY_SECRET.",
+   "fix": "read \"monetized on cloudflare 2026-12-09\" as an intention, not a deployment",
+   "owner": "— (verified by Wrangler OAuth read; no connector needed)"
+  },
+  {
+   "id": "A1",
+   "class": "alignment",
+   "severity": "medium",
+   "finding": "5 repos advertised a Space that 404s. 2 FIXED and read back (szl-portal, szl-vertical-portal). 3 FROZEN: cosmos, khipu-lab, energy-attest-holo return 403 \"Repository was archived so is read-only\".",
+   "fix": "unarchive, repoint, re-archive; or accept the frozen pointer",
+   "owner": "OWNER (unarchive) — no settings path into an archived repo"
+  },
+  {
+   "id": "A2",
+   "class": "alignment",
+   "severity": "low",
+   "finding": "CORRECTED: the 6 \"orphan\" Spaces are not orphaned. Each has a same-name repo; the bind was simply never declared and the repos had an empty homepage. All 6 now point at their Space (LAP242).",
+   "fix": "done; keep the homepage convention so the bind is visible from the repo side",
+   "owner": "—"
+  },
+  {
+   "id": "A3",
+   "class": "alignment",
+   "severity": "medium",
+   "finding": "Only 49 of 92 Spaces carry a declared backing repo; 43 are matched by name only.",
+   "fix": "extend the backing marker to every Space, or maintain this index as the manifest",
+   "owner": "this index is the interim manifest"
+  },
+  {
+   "id": "A4",
+   "class": "hygiene",
+   "severity": "low",
+   "finding": "15 repos are ≤20 KB and 13 carry no language; all 7 zero-byte repos are already archived.",
+   "fix": "none required; keep archived",
+   "owner": "—"
+  },
+  {
+   "id": "A5",
+   "class": "hygiene",
+   "severity": "low",
+   "finding": "GitHub license detection: 8 repos with no LICENSE file; 7 archived shells, szl-mesh fixed. Residual: 80 repos carry <=1 topic.",
+   "fix": "topics on live repos worth discovering; no licence work outstanding on live repos",
+   "owner": "bulk edit"
+  },
+  {
+   "id": "A6",
+   "class": "hygiene",
+   "severity": "informational",
+   "finding": "Homepage drift repaired in LAP242: 32 of 37 patches applied (25 org-root -> a-11-oy.com, 6 empty -> their Space, 1 static -> canonical Space). Remains: 1 org root (szl-telemetry, archived), 5 dead *.static.hf.space (all in archived repos, anon GET returns 401 identical to a nonexistent host), 16 empty.",
+   "fix": "none available for the archived six; the convention now holds on every writable repo",
+   "owner": "—"
+  },
+  {
+   "id": "H1",
+   "class": "hf",
+   "severity": "high",
+   "finding": "140 of 234 models are public, including 31 salad-* experiment repos and 4 explicitly labelled candidate models.",
+   "fix": "public = released only; experiments private or in one lab collection",
+   "owner": "OWNER decision — a visibility flip without a dependency check can break live Spaces"
+  },
+  {
+   "id": "H2",
+   "class": "hf",
+   "severity": "medium",
+   "finding": "204 datasets, 46 versioned -sft-vN / -api-vN chains, no supersede convention; 22 collections do not cover the chains.",
+   "fix": "one collection per corpus family, supersede markers in cards",
+   "owner": "curation"
+  },
+  {
+   "id": "H3",
+   "class": "hf",
+   "severity": "medium",
+   "finding": "Three naming dialects on one org: SZL-* (57 public), szl-* (57), salad-* (31), plus 12 -GGUF twins.",
+   "fix": "SZL-<Family>-<Params> for releases, szl-<pkg> for code mirrors, no salad- in public",
+   "owner": "OWNER decree, then batch"
+  },
+  {
+   "id": "H4",
+   "class": "hf",
+   "severity": "informational",
+   "finding": "CLOSED: huggingface.co/api/kernels?author=SZLHOLDINGS returns 14 public kernels, all license:apache-2.0: szl-govsign, szl-kernels, szl-lambda-gate, szl-governed-norm, governed-inference-meter, szl-blocked, szl-provctl, szl-invariants, szl-ouroboros, szl-formulas, szl-maskmod, szl-block-kv, szl-receipt-attn, YARQA-ATTN. Four of the six PyPI-absent packages ship as kernels (govsign, blocked, maskmod, lambda-gate).",
+   "fix": "none; measured",
+   "owner": "—"
+  },
+  {
+   "id": "P1",
+   "class": "packaging",
+   "severity": "informational",
+   "finding": "6 source repos have no PyPI distribution (szl-blocked, szl-maskmod, szl-lambda-gate, szl-armor, szl-govsign, szl-portal). Four of the six ship as HF kernels; szl-armor and szl-portal ship nowhere. No README claims otherwise.",
+   "fix": "publish when they are meant to ship",
+   "owner": "PyPI token / trusted publisher"
+  },
+  {
+   "id": "P2",
+   "class": "packaging",
+   "severity": "low",
+   "finding": "15 live PyPI packages across three minor-version conventions with no compatibility table (kernels 0.2.0 and szlholdings 0.1.0 included).",
+   "fix": "one release train, one compatibility table",
+   "owner": "coordinated release"
+  },
+  {
+   "id": "P3",
+   "class": "packaging",
+   "severity": "low",
+   "finding": "PyPI szl-mesh 0.1.0 was installable while its repository had no README and no LICENSE file; now reconciled.",
+   "fix": "done 2026-12-13",
+   "owner": "—"
+  },
+  {
+   "severity": "medium",
+   "finding": "szlholdings.com is a zone in the account and it is PENDING: registrar still delegates to ns-cloud-b1..b4.googledomains.com, A 34.111.179.208, HTTPS fails at TLS.",
+   "fix": "change nameservers at the registrar; nothing Cloudflare-side can fix a delegation",
+   "owner": "OWNER (registrar login)",
+   "class": "money"
+  }
+ ],
+ "gaps_v2_superseded": true,
+ "edge_state": {
+  "observed_utc": "2026-12-13T22:35:00Z",
+  "method": "Wrangler OAuth read on the device (no connector)",
+  "account": "d2d4084c615189c795286ea5eaec2229",
+  "zones": [
+   {
+    "name": "a-11-oy.com",
+    "status": "active"
+   },
+   {
+    "name": "a11oy.net",
+    "status": "active"
+   },
+   {
+    "name": "szlholdings.com",
+    "status": "pending",
+    "ns": "ns-cloud-b1..b4.googledomains.com",
+    "a": "34.111.179.208",
+    "tls": "fails"
+   }
+  ],
+  "workers": 18,
+  "routes": [
+   {
+    "pattern": "a-11-oy.com/v1/*",
+    "worker": "szl-revenue-tracker"
+   },
+   {
+    "pattern": "a11oy.net/api/a11oy/v1/*",
+    "worker": "szl-revenue-tracker"
+   },
+   {
+    "pattern": "a-11-oy.com/*",
+    "worker": "product-edge-v4"
+   },
+   {
+    "pattern": "inference.a-11-oy.com/*",
+    "worker": "szl-inference-guard"
+   },
+   {
+    "pattern": "/api/estate/*",
+    "worker": "szl-receipt-gateway"
+   }
+  ],
+  "worker_scans": [
+   {
+    "worker": "szl-revenue-tracker",
+    "bytes": 31107,
+    "payment_hits": 0,
+    "secrets": [
+     "VISITOR_KEY_SECRET"
+    ]
+   },
+   {
+    "worker": "product-edge-v4",
+    "bytes": 7584,
+    "payment_hits": 0,
+    "secrets": []
+   },
+   {
+    "worker": "szl-pay-alias",
+    "bytes": 510,
+    "payment_hits": 0,
+    "secrets": []
+   }
+  ],
+  "finding": "no payment code and no Stripe credential exists anywhere at the edge that owns /v1/*",
+  "http": [
+   {
+    "url": "https://a-11-oy.com",
+    "status": 200,
+    "bytes": 92292
+   },
+   {
+    "url": "https://a11oy.net",
+    "status": 200,
+    "bytes": 121802
+   },
+   {
+    "url": "https://a-11-oy.com/v1/",
+    "status": 404,
+    "body": "undeclared path refused SPA fallback"
+   },
+   {
+    "url": "https://a-11-oy.com/api/estate/health",
+    "status": 403,
+    "note": "managed challenge"
+   },
+   {
+    "url": "https://inference.a-11-oy.com/health",
+    "status": 200
+   }
+  ]
+ },
+ "kernels": {
+  "source": "https://huggingface.co/api/kernels?author=SZLHOLDINGS",
+  "count": 14,
+  "all_public": true,
+  "license": "apache-2.0 on all 14",
+  "ids": [
+   "szl-govsign",
+   "szl-kernels",
+   "szl-lambda-gate",
+   "szl-governed-norm",
+   "governed-inference-meter",
+   "szl-blocked",
+   "szl-provctl",
+   "szl-invariants",
+   "szl-ouroboros",
+   "szl-formulas",
+   "szl-maskmod",
+   "szl-block-kv",
+   "szl-receipt-attn",
+   "YARQA-ATTN"
+  ],
+  "note": "four of the six PyPI-absent packages (szl-govsign, szl-blocked, szl-maskmod, szl-lambda-gate) ship as kernels, so the capability is distributed even where the package is not"
+ },
+ "homepage_batch": {
+  "when": "2026-12-13T22:57Z",
+  "attempted": 37,
+  "applied": 32,
+  "refused": 5,
+  "refused_reason": "HTTP 403 Repository was archived so is read-only (governed-norm-holo, lambda-gate-holo, receipt-chain-live, szl-provctl-live, szl-kernels-live)",
+  "rollback_manifest": "homepage-rollback-20261213.json (before/after/target/why/status for all 37)",
+  "verified_after": {
+   "site": 134,
+   "org_root": 1,
+   "none": 16,
+   "static": 5,
+   "other": 109,
+   "repos": 265
+  }
+ },
+ "corrections_to_v3": [
+  {
+   "id": "A2",
+   "was": "6 public Spaces have no GitHub source",
+   "now": "escaped falsification; all six have a same-name repo, bind undeclared, homepage now points at the Space",
+   "why": "v2 matched Spaces to repos by README marker only and never checked the repo list for the same name"
+  },
+  {
+   "id": "H4",
+   "was": "kernels cannot be enumerated from this seat",
+   "now": "14 kernels measured via the kernels API on the device, all public, all Apache-2.0",
+   "why": "v2 treated a connector limitation as a property of the estate"
+  },
+  {
+   "id": "M3",
+   "was": "edge state UNKNOWN because no Cloudflare connector",
+   "now": "edge read end to end; the paid path carries no payment code and no Stripe secret",
+   "why": "Wrangler OAuth on the device was never tried in v2"
+  },
+  {
+   "id": "A6",
+   "was": "26 org-root + 13 empty + 6 raw static homepages",
+   "now": "32 of 37 repaired; the 6 unreachable are archived (5 static-host + 1 org root)",
+   "why": "v2 count drifted as siblings created 9 repos; re-measured at 265 repos"
   }
  ]
 }
