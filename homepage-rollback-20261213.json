@@ -1,0 +1,298 @@
+[
+  {
+    "repo": "gate-replay",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/gate-replay",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/gate-replay",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "trace-receipts",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/trace-receipts",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/trace-receipts",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "commander-bridge",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/commander-bridge",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/commander-bridge",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "leanproof-heatmap",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/leanproof-heatmap",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/leanproof-heatmap",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "estate-ops-dashboard",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/estate-ops-dashboard",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/estate-ops-dashboard",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "estate-release-heatmap",
+    "before": "",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/estate-release-heatmap",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/estate-release-heatmap",
+    "why": "empty->artifact",
+    "status": "OK"
+  },
+  {
+    "repo": "alloyscape-estate-backup",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-asset-registry",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-kernel-attest",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-humanitarian-causal-twin",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-khipu-scholar",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "puzzle-frontier",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-abstention-frontier",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-billing",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "estate-cards",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-capability-ledger",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-attestation",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-tinkuy",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-hatun-conformance",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-eval-harness",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-data-core",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-ledger",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-warehouse",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "memory-covenant-spec",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-redteam",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-live-eval",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-paskay",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "frontier-unification",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "szl-verified-frontier",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "lip-core",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "qedrank-salad-port",
+    "before": "https://huggingface.co/SZLHOLDINGS",
+    "after": "https://a-11-oy.com",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "OK"
+  },
+  {
+    "repo": "governed-norm-holo",
+    "before": "https://szlholdings-governed-norm-holo.static.hf.space",
+    "after": "gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "FAIL: gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}"
+  },
+  {
+    "repo": "lambda-gate-holo",
+    "before": "https://szlholdings-lambda-gate-holo.static.hf.space",
+    "after": "gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "FAIL: gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}"
+  },
+  {
+    "repo": "receipt-chain-live",
+    "before": "https://szlholdings-receipt-chain-live.static.hf.space",
+    "after": "gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "FAIL: gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}"
+  },
+  {
+    "repo": "szl-provctl-live",
+    "before": "https://szlholdings-szl-provctl-live.static.hf.space",
+    "after": "gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "FAIL: gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}"
+  },
+  {
+    "repo": "szl-kernels-live",
+    "before": "https://szlholdings-szl-kernels-live.static.hf.space",
+    "after": "gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}",
+    "target": "https://a-11-oy.com",
+    "why": "root/static->site",
+    "status": "FAIL: gh: Repository was archived so is read-only. (HTTP 403) {\"message\":\"Repository was archived so is read-only.\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#update-a-repository\",\"status\":\"403\"}"
+  },
+  {
+    "repo": "wink-observatory",
+    "before": "https://szlholdings-wink-observatory.static.hf.space",
+    "after": "https://huggingface.co/spaces/SZLHOLDINGS/wink-observatory",
+    "target": "https://huggingface.co/spaces/SZLHOLDINGS/wink-observatory",
+    "why": "static->canonical",
+    "status": "OK"
+  }
+]
