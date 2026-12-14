@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "szl-portal"
+abstract: "Estate front door: honest link index to the SZL Holdings governed-AI estate. Backend, PyPI SDK and Cloudflare mirror are roadmap, not in-repo."
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/szl-portal"
+license: Apache-2.0

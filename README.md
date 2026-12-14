@@ -12,6 +12,10 @@ whole estate, aligned across GitHub (`szl-holdings`), Hugging Face
 deployable artifacts; every claim below stays dated and owner-gated where
 required.
 
+## Scope and data boundary
+
+This repository is the single investor- and developer-facing surface for the SZL Holdings governed-AI estate. Whether it is non-clinical, accepts patient data or PHI, or is synthetic-only is UNKNOWN; the excerpt states no clinical or data-acceptance boundary.
+
 ## What is in this repo (portal v1)
 
 | Layer | Directory | What it is |
@@ -42,6 +46,13 @@ required.
 > fabricated green.
 
 ## The estate map
+
+## What this is NOT
+
+- The FastAPI backend is not deployed; its source is present in the repository, and any public service is owner-gated.
+- The Cloudflare Pages/Worker mirror is not deployed; only its kit is present in the repository.
+- Cloudflare billing and DNS are owner-only under the estate doctrine.
+- No artifact is claimed as deployed or published when it is not, and every activation step remains owner-gated.
 
 ```mermaid
 graph LR
