@@ -76,3 +76,12 @@ Additive only, three commits, no file overwritten, no visibility changed, no mon
 - `szl-holdings/szl-mesh` `0595c937` — `LICENSE` (Apache-2.0, matching the distribution metadata)
 - `szl-holdings/szl-mesh` `dc333558` — `README.md` (what the package is, what the repo holds, licence reconciliation)
 - `szl-holdings/szl-portal` `42afa5b3` — `estate-index.json` (this register, machine-readable)
+
+## Pass 3 · 2026-12-13 23:05Z — the pointer layer, and two of my own findings withdrawn
+
+- **A2 RETRACTED.** The six Spaces recorded as having no GitHub source all have a same-name repo (gate-replay, trace-receipts, commander-bridge, leanproof-heatmap, estate-ops-dashboard, estate-release-heatmap). The bind was undeclared and the homepage was empty. All six now carry their Space URL.
+- **H4 CLOSED.** `api/kernels?author=SZLHOLDINGS` returns 14 public kernels, all apache-2.0: govsign, kernels, lambda-gate, governed-norm, governed-inference-meter, blocked, provctl, invariants, ouroboros, formulas, maskmod, block-kv, receipt-attn, YARQA-ATTN. Four of the six PyPI-absent packages ship as kernels; only szl-armor and szl-portal ship nowhere.
+- **HOMEPAGES.** 37 writes attempted, 32 applied, 5 refused (403, archived). Census after: 265 repos, a-11-oy.com 134, org root 26 to 1, empty 22 to 16, raw static 6 to 5. Old values in `homepage-rollback-20261213.json`.
+- **A 401 is not "private".** The five refused `*.static.hf.space` homepages answer 401 in 29 bytes, byte-identical to a deliberately fake control host; the one real host answers 404 in 50 bytes. Those links are dead, not gated.
+- Machine twin: `estate-index.json` v3 carries all of the above; the register is 18 named rows.
+- Receipt: `wave-logs / mesh/2026-12-13/ouroboros/lap242-pointers/receipt_lap242.json` sha256 `40c479cf`.
