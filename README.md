@@ -70,7 +70,7 @@ graph LR
 - Estate doctrine: [szl-doctrine](https://github.com/szl-holdings/szl-doctrine)
 - One-page honest flagship status: [a11oy README](https://github.com/szl-holdings/a11oy#honest-status)
 - Frontier evidence, byte-exact mirrors: [frontier-54-runs](https://github.com/szl-holdings/frontier-54-runs), [frontier-55-runs](https://github.com/szl-holdings/frontier-55-runs)
-- Monetization model for this portal: [MONETIZATION.md](MONETIZATION.md); estate receipts: [puzzle-frontier investor docs](https://github.com/szl-holdings/puzzle-frontier/blob/main/docs/INVESTOR.md), [szl-billing](https://github.com/szl-holdings/szl-billing)
+- Monetization model for this portal: [MONETIZATION.md](MONETIZATION.md); estate receipts: [puzzle-frontier investor docs](https://github.com/szl-holdings/puzzle-frontier/blob/main/docs/INVESTOR.md), szl-billing (`szl-holdings/szl-billing`, private repository; link removed)
 - Live revenue-gated gateway: [inference.a-11-oy.com](https://inference.a-11-oy.com) (/health returned {"status":"ok"} on 2026-11-19)
 
 ## Developer path
