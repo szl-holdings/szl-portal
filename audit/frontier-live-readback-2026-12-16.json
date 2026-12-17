@@ -1,0 +1,145 @@
+{
+  "schema": "szl.frontier-live-readback.v1",
+  "observed_at_utc": "2026-12-17T00:23:39Z",
+  "source": "Desktop Commander, Cloudflare API, GitHub API, Hugging Face API",
+  "actor": {
+    "cloudflare": "user:05737373cbc049c23d3d66763ce63a47",
+    "github": "stephenlutar2-hash",
+    "desktop_commander_device": "betterwithage"
+  },
+  "github": {
+    "merge_commit": "74ceceac075c77019dcfd02a70d1e11836b93cb6",
+    "pr_number": 19,
+    "merge_head": "855619ce3bbc3ee198a4597ceb75dd025c3718a2",
+    "repository": "szl-holdings/szl-portal",
+    "protection_mutation_time": "not returned by GitHub API",
+    "post_merge_workflows": [
+      {
+        "name": "Secret Scan (Gitleaks)",
+        "conclusion": "success",
+        "id": 49156578115
+      },
+      {
+        "name": "ci",
+        "conclusion": "success",
+        "id": 49156577986
+      },
+      {
+        "name": "SBOM generation",
+        "conclusion": "success",
+        "id": 49156578031
+      },
+      {
+        "name": "CodeQL",
+        "conclusion": "success",
+        "id": 49156578003
+      },
+      {
+        "name": "Trivy filesystem scan",
+        "conclusion": "success",
+        "id": 49156578083
+      },
+      {
+        "name": "Scorecard supply-chain security",
+        "conclusion": "success",
+        "id": 49156578055
+      }
+    ],
+    "protection_readback_at_utc": "2026-12-17T00:19:00Z",
+    "branch_protection": {
+      "required_approving_review_count": 1,
+      "allow_force_pushes": false,
+      "enforce_admins": true,
+      "allow_deletions": false,
+      "required_conversation_resolution": true,
+      "strict_status_checks": true,
+      "repos": [
+        "szl-portal",
+        "szl-router",
+        "szl-inference-gateway",
+        "szl-platform",
+        "szl-billing",
+        "szl-asset-registry"
+      ]
+    },
+    "state": "MERGED"
+  },
+  "cloudflare": {
+    "raw_origin_x402": "HOLD_public_access_bypass_requires_route_proof",
+    "account_id": "d2d4084c615189c795286ea5eaec2229",
+    "pages": {
+      "production_branch": "main",
+      "latest_deployment_status": "idle",
+      "canonical_stage": "success",
+      "skip_reason": "path_config",
+      "source_repo": "szl-holdings/szl-portal",
+      "canonical_deployment": "6f7d3ba4-1eba-4e9f-a7b7-a7d20528d945",
+      "latest_deployment_skipped": true,
+      "latest_deployment": "7cd62388-d1f8-41b1-a923-9deb851f04f1",
+      "deployment_commit_sha": "unavailable_from_api",
+      "project": "szl-portal"
+    },
+    "account_token_scope": "UNAVAILABLE_403",
+    "counts": {
+      "service_tokens": 4,
+      "queues": 2,
+      "access_apps": 8,
+      "kv": 2,
+      "tunnels": 2,
+      "account_rulesets": 1,
+      "workers": 18,
+      "pages": 1,
+      "zones": 3,
+      "r2": 5,
+      "logpush_jobs": 0,
+      "d1": 2
+    },
+    "billing_scope": "UNAVAILABLE_403",
+    "zones": [
+      {
+        "name": "a-11-oy.com",
+        "status": "active"
+      },
+      {
+        "name": "a11oy.net",
+        "status": "active"
+      },
+      {
+        "name": "szlholdings.com",
+        "status": "pending"
+      }
+    ]
+  },
+  "brev": {
+    "build_status": "COMPLETED",
+    "gpu": "RTX PRO Server 6000",
+    "health_status": "HEALTHY",
+    "status": "RUNNING",
+    "workspace_id": "zaguxuqbem",
+    "workspace": "blackwell",
+    "cli_healthcheck": "Healthy!",
+    "shell_status": "READY"
+  },
+  "hf": {
+    "repo_id": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "revision": "839bd57023c1558945afea70a74fa83c054f35f9",
+    "revision_source": "Hugging Face API"
+  },
+  "gates": {
+    "frontier": "DRIFT/HOLD",
+    "pilot_ci": "PASS",
+    "remaining": [
+      "Cloudflare Pages/Worker immutable source SHA unavailable and latest Pages deployment skipped by path_config",
+      "szlholdings.com pending activation",
+      "Cloudflare billing and account-token scopes return 403",
+      "Raw-origin authorization and x402 route security unproven because public bypass exists",
+      "Estate-wide PyPI provenance and signed release receipts incomplete"
+    ]
+  },
+  "rollback": {
+    "branch_protection": "restore prior per-repository readback only with owner approval",
+    "pr19": "revert merge commit 74ceceac075c77019dcfd02a70d1e11836b93cb6"
+  },
+  "secrets": "none"
+}
+
