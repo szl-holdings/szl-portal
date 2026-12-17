@@ -127,14 +127,16 @@
   },
   "gates": {
     "frontier": "DRIFT/HOLD",
-    "pilot_ci": "PASS",
+    "pilot_ci": "PASS_PORTAL_ONLY",
     "remaining": [
       "Cloudflare Pages/Worker immutable source SHA unavailable and latest Pages deployment skipped by path_config",
       "szlholdings.com pending activation",
       "Cloudflare billing and account-token scopes return 403",
       "Raw-origin authorization and x402 route security unproven because public bypass exists",
       "Estate-wide PyPI provenance and signed release receipts incomplete"
-    ]
+    ],
+    "pilot_ci_scope": "szl-holdings/szl-portal",
+    "note": "This receipt does not claim CI success for the other five repositories. Their branch-protection settings are recorded separately."
   },
   "rollback": {
     "branch_protection": "restore prior per-repository readback only with owner approval",
@@ -142,4 +144,3 @@
   },
   "secrets": "none"
 }
-
